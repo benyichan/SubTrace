@@ -97,7 +97,7 @@ object Store {
                 JSONObject()
                     .put("id", p.id)
                     .put("type", p.type.name)
-                    .put("amount", p.amount)
+                    .put("amount", p.amount ?: JSONObject.NULL)
                     .put("start", p.start.toString())
                     .put("customDays", p.customDays ?: JSONObject.NULL)
                     .put("note", p.note)
@@ -124,7 +124,7 @@ object Store {
                 id = p.optString("id"),
                 type = runCatching { PeriodType.valueOf(p.optString("type")) }
                     .getOrDefault(PeriodType.MONTHLY),
-                amount = p.optDouble("amount", 0.0),
+                amount = if (p.isNull("amount")) null else p.optDouble("amount"),
                 start = runCatching { LocalDate.parse(p.optString("start")) }
                     .getOrDefault(LocalDate.now()),
                 customDays = if (p.isNull("customDays")) null else p.optInt("customDays"),

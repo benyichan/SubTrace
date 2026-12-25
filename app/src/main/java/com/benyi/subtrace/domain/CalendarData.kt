@@ -42,9 +42,9 @@ object CalendarData {
         return result
     }
 
-    /** 当月到期合计金额（试用金额为 0 自动不计）。 */
+    /** 当月到期合计金额（金额未知的周期按 0 计）。 */
     fun monthExpiryTotal(entriesByDate: Map<LocalDate, List<Entry>>): Double =
-        entriesByDate.values.sumOf { list -> list.sumOf { it.period.amount } }
+        entriesByDate.values.sumOf { list -> list.sumOf { it.period.amount ?: 0.0 } }
 
     /** 排序：今天到期 > 未来按天数升序 > 已过期按最近过期在前。 */
     fun sortedEntries(entries: List<Entry>, today: LocalDate): List<Entry> =

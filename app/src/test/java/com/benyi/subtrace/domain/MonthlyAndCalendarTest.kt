@@ -4,6 +4,7 @@ import com.benyi.subtrace.data.PeriodType
 import com.benyi.subtrace.data.SubPeriod
 import com.benyi.subtrace.data.Subscription
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
@@ -120,7 +121,7 @@ class CalendarDataTest {
         val map = CalendarData.expiriesInMonth(subs, month)
         val entries = map[sameDay]!!
         assertEquals(1, entries.size)
-        assertEquals(99.0, entries[0].period.amount, 1e-9)
+        assertEquals(99.0, entries[0].period.amount!!, 1e-9)
     }
 
     @Test
@@ -151,6 +152,87 @@ class CalendarDataTest {
         )
         val sorted = CalendarData.sortedEntries(entries, today)
         assertEquals(listOf("today", "future", "recent-expired", "old-expired"), sorted.map { it.sub.name })
+    }
+}
+
+class UnknownAmountTest {
+
+    private val today: LocalDate = LocalDate.of(2026, 12, 25)
+
+    private fun sub(periods: List<SubPeriod>) = Subscription(name = "A", category = "娱乐", periods = periods)
+
+    @Test
+    fun unknownAmountIsExcludedFromMoneyStats() {
+        val s = sub(
+            listOf(
+                SubPeriod(type = PeriodType.MONTHLY, amount = 68.0, start = LocalDate.of(2026, 6, 1)),
+                SubPeriod(type = PeriodType.YEARLY, amount = null, start = LocalDate.of(2026, 12, 5))
+            )
+        )
+        assertEquals(68.0, Calc.totalSpent(s), 1e-9)
+        assertEquals(1, Calc.unknownAmountPeriods(s))
+        // 折算月支出只含已知周期（68 月付），未知的年付不计
+        val statsMonthly = s.periods.sumOf { it.monthlyEquivalent() }
+        assertEquals(68.0, statsMonthly, 1e-9)
+    }
+
+    @Test
+    fun dailyCostHiddenWhenCurrentPeriodUnknown() {
+        val s = sub(
+            listOf(
+                SubPeriod(type = PeriodType.MONTHLY, amount = null, start = today.minusDays(10))
+            )
+        )
+        assertNull(Calc.displayDailyCost(s, today))
+        assertNull(s.periods[0].dailyCost)
+    }
+
+    @Test
+    fun amortizationHiddenWhenOnlyUnknownAmounts() {
+        val s = sub(
+            listOf(
+                SubPeriod(type = PeriodType.LIFETIME, amount = null, start = today.minusDays(100))
+            )
+        )
+        assertNull(Calc.amortization(s, today))
+    }
+
+    @Test
+    fun monthlyChartSkipsUnknownAmount() {
+        val s = sub(
+            listOf(
+                SubPeriod(type = PeriodType.YEARLY, amount = null, start = LocalDate.of(2026, 12, 5)),
+                SubPeriod(type = PeriodType.MONTHLY, amount = 68.0, start = LocalDate.of(2026, 12, 15))
+            )
+        )
+        val dec = Monthly.spending(listOf(s), today).last()
+        assertEquals(68.0, dec.total, 1e-9)
+    }
+
+    @Test
+    fun calendarTotalTreatsUnknownAsZero() {
+        val s = sub(
+            listOf(
+                SubPeriod(
+                    type = PeriodType.CUSTOM, amount = null,
+                    start = LocalDate.of(2026, 11, 5), customDays = 30
+                )
+            )
+        )
+        val map = CalendarData.expiriesInMonth(listOf(s), YearMonth.of(2026, 12))
+        assertEquals(0.0, CalendarData.monthExpiryTotal(map), 1e-9)
+        assertEquals(1, map.size) // 到期日照常出现在日历上
+    }
+
+    @Test
+    fun csvLeavesAmountBlankForUnknown() {
+        val s = sub(
+            listOf(
+                SubPeriod(type = PeriodType.YEARLY, amount = null, start = LocalDate.of(2026, 12, 5))
+            )
+        )
+        val line = Export.csv(listOf(s), today).split("\r\n")[1]
+        assertTrue(line.contains(",,"))
     }
 }
 

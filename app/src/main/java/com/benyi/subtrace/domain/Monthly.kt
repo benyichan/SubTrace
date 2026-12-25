@@ -27,9 +27,10 @@ object Monthly {
         val byMonth = mutableMapOf<YearMonth, MutableMap<String, Double>>()
         for (sub in subs) {
             for (p in sub.periods) {
+                val amt = p.amount ?: continue // 金额未知不计入
                 val ym = YearMonth.from(p.start)
                 val map = byMonth.getOrPut(ym) { mutableMapOf() }
-                map[sub.category] = (map[sub.category] ?: 0.0) + p.amount
+                map[sub.category] = (map[sub.category] ?: 0.0) + amt
             }
         }
         return months_.map { ym ->
@@ -45,7 +46,7 @@ object Monthly {
 
     /** 柱状图着色用：全量订阅里出现频率最高的前 [top] 个分类（按累计金额）。 */
     fun topCategories(subs: List<Subscription>, top: Int = 4): List<String> =
-        subs.flatMap { s -> s.periods.map { s.category to it.amount } }
+        subs.flatMap { s -> s.periods.mapNotNull { p -> p.amount?.let { s.category to it } } }
             .groupBy({ it.first }, { it.second })
             .mapValues { it.value.sum() }
             .entries

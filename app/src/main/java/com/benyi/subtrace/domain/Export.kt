@@ -31,7 +31,7 @@ object Export {
                     sub.category,
                     status.label,
                     p.type.label,
-                    fmtNum(p.amount),
+                    p.amount?.let { fmtNum(it) } ?: "",
                     p.start.toString(),
                     p.expiry?.toString() ?: "",
                     if (p.isTrial) "是" else "",

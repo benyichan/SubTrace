@@ -21,7 +21,8 @@ enum class PeriodType(val label: String) {
 data class SubPeriod(
     val id: String = UUID.randomUUID().toString(),
     val type: PeriodType,
-    val amount: Double,
+    /** 周期金额；null = 金额未知（不记得花了多少钱），不进钱相关统计。 */
+    val amount: Double?,
     val start: LocalDate,
     val customDays: Int? = null,
     val note: String = "",
@@ -56,16 +57,20 @@ data class SubPeriod(
     fun remainingDays(today: LocalDate): Long? =
         expiry?.let { ChronoUnit.DAYS.between(today, it) }
 
-    /** 固定周期每日成本；永久为 null（用摊销口径）。 */
-    val dailyCost: Double? get() = totalDays?.takeIf { it > 0 }?.let { amount / it }
+    /** 固定周期每日成本；永久或金额未知为 null。 */
+    val dailyCost: Double?
+        get() = totalDays?.takeIf { it > 0 }?.let { amount?.let { amt -> amt / it } }
 
-    /** 折算月支出（仅固定周期）。 */
-    fun monthlyEquivalent(): Double = when (type) {
-        PeriodType.MONTHLY -> amount
-        PeriodType.QUARTERLY -> amount / 3.0
-        PeriodType.YEARLY -> amount / 12.0
-        PeriodType.CUSTOM -> amount * 30.4375 / (customDays ?: 30).coerceAtLeast(1)
-        PeriodType.LIFETIME, PeriodType.ONE_TIME -> 0.0
+    /** 折算月支出（仅固定周期）；金额未知计 0（不进折算统计）。 */
+    fun monthlyEquivalent(): Double {
+        val amt = amount ?: return 0.0
+        return when (type) {
+            PeriodType.MONTHLY -> amt
+            PeriodType.QUARTERLY -> amt / 3.0
+            PeriodType.YEARLY -> amt / 12.0
+            PeriodType.CUSTOM -> amt * 30.4375 / (customDays ?: 30).coerceAtLeast(1)
+            PeriodType.LIFETIME, PeriodType.ONE_TIME -> 0.0
+        }
     }
 }
 

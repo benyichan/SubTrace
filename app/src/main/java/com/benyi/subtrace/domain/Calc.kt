@@ -34,7 +34,11 @@ object Calc {
         }
     }
 
-    fun totalSpent(sub: Subscription): Double = sub.periods.sumOf { it.amount }
+    /** 总花费：金额未知的周期不计入。 */
+    fun totalSpent(sub: Subscription): Double = sub.periods.sumOf { it.amount ?: 0.0 }
+
+    /** 金额未知的周期数（供 UI 提示补录）。 */
+    fun unknownAmountPeriods(sub: Subscription): Int = sub.periods.count { it.amount == null }
 
     /** 累计订阅天数（各周期截至今天已历天数之和，断档不计）。 */
     fun subscribedDays(sub: Subscription, today: LocalDate): Long =
@@ -62,19 +66,22 @@ object Calc {
     /**
      * 「每多过一天」摊销：把总花费摊到从首次订阅至今的每一天。
      * 返回 (今天摊到每天, 明天摊到每天)。永久/买断越用越便宜，这里最直观。
+     * 总花费为 0 且存在金额未知周期时不展示（避免显示误导性的 0）。
      */
     fun amortization(sub: Subscription, today: LocalDate): Pair<Double, Double>? {
         val days = calendarDays(sub, today)
         if (days <= 0) return null
         val total = totalSpent(sub)
+        if (total <= 0.0 && unknownAmountPeriods(sub) > 0) return null
         return total / days to total / (days + 1)
     }
 
-    /** 列表里展示的每日成本：当前固定周期用周期口径，永久用摊销口径，其余用日历口径。 */
+    /** 列表里展示的每日成本：当前固定周期用周期口径，永久用摊销口径，其余用日历口径；当前周期金额未知时不显示。 */
     fun displayDailyCost(sub: Subscription, today: LocalDate): Double? {
         val current = currentPeriod(sub, today)
         if (current != null) {
             current.dailyCost?.let { return it }
+            if (current.amount == null) return null
             val used = current.elapsedDays(today)
             if (used > 0) return current.amount / used
         }

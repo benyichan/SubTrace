@@ -152,7 +152,8 @@ object Reminders {
             remaining == 0L -> "${sub.name} 今天到期"
             else -> "${sub.name} 还有 $remaining 天到期"
         }
-        val text = "到期日 $dateText，续订 ${trimAmount(period.amount)}" +
+        val text = "到期日 $dateText，续订 " +
+            (period.amount?.let { trimAmount(it) } ?: "金额未知，可补录") +
             (period.dailyCost?.let { "，约 ${trimAmount(it)}/天" } ?: "")
 
         val openIntent = PendingIntent.getActivity(

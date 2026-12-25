@@ -366,10 +366,10 @@ private fun CalendarEntryRow(
                 )
             }
             Text(
-                fmtMoney(period.amount),
+                period.amount?.let { fmtMoney(it) } ?: "—",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
-                color = brandInk()
+                color = if (period.amount == null) brandSub() else brandInk()
             )
         }
     }

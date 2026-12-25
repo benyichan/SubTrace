@@ -957,12 +957,14 @@ private fun subLine(sub: Subscription, today: LocalDate, status: SubStatus): Str
                             }
                         )
                     }
+                    if (current?.amount == null) append(" · 金额未知")
                 }
             }
 
             SubStatus.PERMANENT -> {
                 val used = current?.elapsedDays(today) ?: 0
                 append(" · 已使用 $used 天")
+                if (current?.amount == null) append(" · 金额未知")
             }
 
             SubStatus.GAP -> {

@@ -158,7 +158,7 @@ fun PeriodFields(
     OutlinedTextField(
         value = amountText,
         onValueChange = { onAmountChange(it.filter { c -> c.isDigit() || c == '.' }) },
-        label = { Text("金额") },
+        label = { Text("金额（不记得可留空）") },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
         singleLine = true,
         shape = RoundedCornerShape(16.dp),
@@ -405,7 +405,8 @@ fun EditSubscriptionContent(
         }
 
         Spacer(Modifier.height(24.dp))
-        val amountValid = existing != null || (pAmount.toDoubleOrNull() ?: 0.0) > 0
+        // 金额留空 = 金额未知；填了则必须大于 0
+        val amountValid = existing != null || pAmount.isBlank() || (pAmount.toDoubleOrNull() ?: 0.0) > 0
         Button(
             onClick = {
                 val base = existing ?: Subscription(name = name.trim())
@@ -413,7 +414,7 @@ fun EditSubscriptionContent(
                     listOf(
                         SubPeriod(
                             type = pType,
-                            amount = pAmount.toDoubleOrNull() ?: 0.0,
+                            amount = pAmount.toDoubleOrNull(),
                             start = pStart,
                             customDays = if (pType == PeriodType.CUSTOM) {
                                 pCustomDays.toIntOrNull() ?: 30
@@ -517,26 +518,26 @@ fun PeriodFormContent(
         Spacer(Modifier.height(24.dp))
         Button(
             onClick = {
-            onSave(
-                SubPeriod(
-                    id = existingPeriod?.id ?: UUID.randomUUID().toString(),
-                    type = type,
-                    amount = amount.toDoubleOrNull() ?: 0.0,
-                    start = start,
-                    customDays = if (type == PeriodType.CUSTOM) {
-                        customDays.toIntOrNull() ?: 30
-                    } else null,
-                    note = note.trim(),
-                    isTrial = trial
+                onSave(
+                    SubPeriod(
+                        id = existingPeriod?.id ?: UUID.randomUUID().toString(),
+                        type = type,
+                        amount = amount.toDoubleOrNull(),
+                        start = start,
+                        customDays = if (type == PeriodType.CUSTOM) {
+                            customDays.toIntOrNull() ?: 30
+                        } else null,
+                        note = note.trim(),
+                        isTrial = trial
+                    )
                 )
-            )
             },
-            enabled = (amount.toDoubleOrNull() ?: 0.0) > 0,
+            enabled = amount.isBlank() || (amount.toDoubleOrNull() ?: 0.0) > 0,
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp)
-        ) { Text("保存周期") }
+        ) { Text(if (amount.isBlank()) "保存周期（金额未知）" else "保存周期") }
         Spacer(Modifier.height(8.dp))
         OutlinedButton(
             onClick = onCancel,

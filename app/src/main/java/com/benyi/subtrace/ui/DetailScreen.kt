@@ -212,6 +212,31 @@ fun DetailScreen(
             item { TimelineCard(sub, today) }
         }
 
+        // 金额未知补录提示
+        val unknownCount = Calc.unknownAmountPeriods(sub)
+        if (unknownCount > 0) {
+            item(key = "unknown-amount-hint") {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(CardShape)
+                        .background(Brand.accentSoft)
+                        .padding(horizontal = 16.dp, vertical = 12.dp)
+                ) {
+                    Text(
+                        if (unknownCount == 1) {
+                            "有 1 个周期金额未知，不记得当时花了多少钱可以留空；点对应周期的「编辑周期」随时补录。"
+                        } else {
+                            "有 $unknownCount 个周期金额未知，不进总花费等统计；点对应周期的「编辑周期」随时补录。"
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Brand.accent
+                    )
+                }
+            }
+        }
+
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 MoneyStatCard("总花费", total, Modifier.weight(1f))
@@ -391,7 +416,7 @@ private fun AmortizationCard(
                     val date = firstStart.plusDays(day - 1)
                     val spent = sub.periods
                         .filter { !it.start.isAfter(date) }
-                        .sumOf { it.amount }
+                        .sumOf { it.amount ?: 0.0 }
                     day.toFloat() to (spent / day).toFloat()
                 }
             }
@@ -507,7 +532,7 @@ private fun AmortizationCard(
                     val date = firstStart.plusDays(clamped.toLong() - 1)
                     val spent = sub.periods
                         .filter { !it.start.isAfter(date) }
-                        .sumOf { it.amount }
+                        .sumOf { it.amount ?: 0.0 }
                     val value = (spent / clamped).toFloat()
                     val sx = x(clamped)
                     val sy = y(value)
@@ -546,7 +571,7 @@ private fun AmortizationCard(
                 val date = firstStart.plusDays(clamped.toLong() - 1)
                 val spent = sub.periods
                     .filter { !it.start.isAfter(date) }
-                    .sumOf { it.amount }
+                    .sumOf { it.amount ?: 0.0 }
                 val value = spent / clamped
                 Text(
                     "${fmtDate(date)} · 第 ${clamped.toLong()} 天 · 摊到每天 ${fmtDaily(value)}" +
@@ -783,8 +808,9 @@ private fun PeriodCard(
                 }
                 Spacer(Modifier.weight(1f))
                 Text(
-                    fmtMoney(period.amount),
-                    style = MaterialTheme.typography.titleMedium
+                    period.amount?.let { fmtMoney(it) } ?: "金额未知",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (period.amount == null) brandSub() else brandInk()
                 )
             }
             Spacer(Modifier.height(4.dp))
@@ -804,10 +830,12 @@ private fun PeriodCard(
                     } else {
                         val used = period.elapsedDays(today)
                         append(" 起 · 永久有效 · 已使用 $used 天")
-                        if (used > 0) {
-                            append(" · 摊到今天 ${fmtDaily(period.amount / used)}/天")
-                            append("，明天 ${fmtDaily(period.amount / (used + 1))}/天")
+                        val amt = period.amount
+                        if (used > 0 && amt != null) {
+                            append(" · 摊到今天 ${fmtDaily(amt / used)}/天")
+                            append("，明天 ${fmtDaily(amt / (used + 1))}/天")
                         }
+                        if (amt == null) append(" · 金额未知")
                     }
                     period.dailyCost?.let { append(" · ${fmtDaily(it)}/天") }
                 },
