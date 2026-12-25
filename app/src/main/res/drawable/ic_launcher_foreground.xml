@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SubTrace 前景：订阅周期环（开口圆环）+ 顶部轨迹点（金）+ 环内摊销曲线（越用越便宜） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M43,30.4 A26,26 0 1,0 65,30.4"
+        android:strokeWidth="7"
+        android:strokeColor="#5EEAD4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M40,45 C47,57 57,62 68,63.5"
+        android:strokeWidth="4.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.92"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M40,45 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M54,28 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"
+        android:fillColor="#FCD34D" />
+</vector>

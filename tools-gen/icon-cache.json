@@ -1,0 +1,4587 @@
+{
+ "netflix": {
+  "id": "netflix",
+  "name": "Netflix",
+  "artist": "Netflix, Inc.",
+  "country": "us",
+  "file": "netflix.webp"
+ },
+ "spotify": {
+  "id": "spotify",
+  "name": "Spotify: Music and Podcasts",
+  "artist": "Spotify",
+  "country": "us",
+  "file": "spotify.webp"
+ },
+ "youtube": {
+  "id": "youtube",
+  "name": "YouTube",
+  "artist": "Google",
+  "country": "us",
+  "file": "youtube.webp"
+ },
+ "youtubemusic": {
+  "id": "youtubemusic",
+  "name": "YouTube Music",
+  "artist": "Google",
+  "country": "us",
+  "file": "youtubemusic.webp"
+ },
+ "disneyplus": {
+  "id": "disneyplus",
+  "name": "Disney+",
+  "artist": "Disney",
+  "country": "us",
+  "file": "disneyplus.webp"
+ },
+ "hulu": {
+  "id": "hulu",
+  "name": "Hulu: Stream TV shows & movies",
+  "artist": "Hulu, LLC",
+  "country": "us",
+  "file": "hulu.webp"
+ },
+ "peacock": {
+  "id": "peacock",
+  "name": "Peacock TV: Stream TV & Movies",
+  "artist": "Peacock TV LLC",
+  "country": "us",
+  "file": "peacock.webp"
+ },
+ "paramountplus": {
+  "id": "paramountplus",
+  "name": "Paramount+",
+  "artist": "CBS Interactive",
+  "country": "us",
+  "file": "paramountplus.webp"
+ },
+ "crunchyroll": {
+  "id": "crunchyroll",
+  "name": "Crunchyroll",
+  "artist": "Crunchyroll, LLC",
+  "country": "us",
+  "file": "crunchyroll.webp"
+ },
+ "amazonprime": {
+  "id": "amazonprime",
+  "name": "Amazon Prime Video",
+  "artist": "AMZN Mobile LLC",
+  "country": "us",
+  "file": "amazonprime.webp"
+ },
+ "applemusic": {
+  "id": "applemusic",
+  "name": "Apple Music",
+  "artist": "Apple",
+  "country": "cn",
+  "file": "applemusic.webp"
+ },
+ "twitch": {
+  "id": "twitch",
+  "name": "Twitch: Live Streaming",
+  "artist": "Twitch Interactive, Inc.",
+  "country": "us",
+  "file": "twitch.webp"
+ },
+ "vimeo": {
+  "id": "vimeo",
+  "name": "Vimeo",
+  "artist": "Vimeo.com, Inc.",
+  "country": "us",
+  "file": "vimeo.webp"
+ },
+ "iqiyi": {
+  "id": "iqiyi",
+  "name": "爱奇艺-《两京十五日》成毅领衔全网独播",
+  "artist": "iQiYi",
+  "country": "cn",
+  "file": "iqiyi.webp"
+ },
+ "tencentvideo": {
+  "id": "tencentvideo",
+  "name": "腾讯视频-《喜人奇妙夜3》独播",
+  "artist": "Tencent Technology (Shenzhen) Company Limited",
+  "country": "cn",
+  "file": "tencentvideo.webp"
+ },
+ "youku": {
+  "id": "youku",
+  "name": "优酷视频-《疾风劲草》全网独播",
+  "artist": "Youku.com Inc.",
+  "country": "cn",
+  "file": "youku.webp"
+ },
+ "douyin": {
+  "id": "douyin",
+  "name": "抖音",
+  "artist": "Beijing Douyin Technology Co., Ltd.",
+  "country": "cn",
+  "file": "douyin.webp"
+ },
+ "kuaishou": {
+  "id": "kuaishou",
+  "name": "快手",
+  "artist": "Beijing Kwai Technology Co., Ltd.",
+  "country": "cn",
+  "file": "kuaishou.webp"
+ },
+ "neteasecloudmusic": {
+  "id": "neteasecloudmusic",
+  "name": "网易云音乐-数亿音乐畅听",
+  "artist": "杭州网易云音乐科技有限公司",
+  "country": "cn",
+  "file": "neteasecloudmusic.webp"
+ },
+ "tidal": {
+  "id": "tidal",
+  "name": "TIDAL Music: HiFi Sound",
+  "artist": "TIDAL Music AS",
+  "country": "us",
+  "file": "tidal.webp"
+ },
+ "deezer": {
+  "id": "deezer",
+  "name": "Deezer: Music Player, Podcast",
+  "artist": "DEEZER SA",
+  "country": "us",
+  "file": "deezer.webp"
+ },
+ "soundcloud": {
+  "id": "soundcloud",
+  "name": "SoundCloud: Discover New Music",
+  "artist": "SoundCloud Global Limited & Co KG",
+  "country": "us",
+  "file": "soundcloud.webp"
+ },
+ "audible": {
+  "id": "audible",
+  "name": "Audible: Audiobooks & Podcasts",
+  "artist": "Audible, Inc.",
+  "country": "us",
+  "file": "audible.webp"
+ },
+ "wechatreading": {
+  "id": "wechatreading",
+  "name": "微信读书",
+  "artist": "Tencent Technology (Shenzhen) Company Limited",
+  "country": "cn",
+  "file": "wechatreading.webp"
+ },
+ "googleone": {
+  "id": "googleone",
+  "name": "Google One",
+  "artist": "Google",
+  "country": "us",
+  "file": "googleone.webp"
+ },
+ "googledrive": {
+  "id": "googledrive",
+  "name": "Google 云端硬盘",
+  "artist": "Google",
+  "country": "cn",
+  "file": "googledrive.webp"
+ },
+ "googlephotos": {
+  "id": "googlephotos",
+  "name": "Google 相册：云端存储空间",
+  "artist": "Google",
+  "country": "cn",
+  "file": "googlephotos.webp"
+ },
+ "onedrive": {
+  "id": "onedrive",
+  "name": "Microsoft OneDrive",
+  "artist": "Microsoft Corporation",
+  "country": "cn",
+  "file": "onedrive.webp"
+ },
+ "box": {
+  "id": "box",
+  "name": "Box: The power of Content + AI",
+  "artist": "Box, Inc.",
+  "country": "us",
+  "file": "box.webp"
+ },
+ "obsidian": {
+  "id": "obsidian",
+  "name": "Obsidian - Connected Notes",
+  "artist": "Dynalist Inc.",
+  "country": "cn",
+  "file": "obsidian.webp"
+ },
+ "evernote": {
+  "id": "evernote",
+  "name": "印象笔记-AI知识库,多端同步,会议录音,清单导图,全域剪藏",
+  "artist": "北京印象笔记科技有限公司",
+  "country": "cn",
+  "file": "evernote.webp"
+ },
+ "todoist": {
+  "id": "todoist",
+  "name": "Todoist：提醒事项&日历",
+  "artist": "Todoist Inc.",
+  "country": "cn",
+  "file": "todoist.webp"
+ },
+ "trello": {
+  "id": "trello",
+  "name": "Trello：每日任务跟踪器",
+  "artist": "Trello, Inc.",
+  "country": "cn",
+  "file": "trello.webp"
+ },
+ "airtable": {
+  "id": "airtable",
+  "name": "Airtable",
+  "artist": "Formagrid",
+  "country": "cn",
+  "file": "airtable.webp"
+ },
+ "wps": {
+  "id": "wps",
+  "name": "WPS Office - 智能AI办公助手",
+  "artist": "金山办公软件",
+  "country": "cn",
+  "file": "wps.webp"
+ },
+ "dingtalk": {
+  "id": "dingtalk",
+  "name": "钉钉",
+  "artist": "DingTalk Technology Co., Ltd.",
+  "country": "cn",
+  "file": "dingtalk.webp"
+ },
+ "feishu": {
+  "id": "feishu",
+  "name": "飞书 - 字节跳动旗下 AI 工作平台",
+  "artist": "Beijing Feishu Technology Co., Ltd.",
+  "country": "cn",
+  "file": "feishu.webp"
+ },
+ "chatgpt": {
+  "id": "chatgpt",
+  "name": "ChatGPT",
+  "artist": "OpenAI OpCo, LLC",
+  "country": "us",
+  "file": "chatgpt.webp"
+ },
+ "claude": {
+  "id": "claude",
+  "name": "Claude by Anthropic",
+  "artist": "Anthropic PBC",
+  "country": "us",
+  "file": "claude.webp"
+ },
+ "perplexity": {
+  "id": "perplexity",
+  "name": "Perplexity: AI Agent & Search",
+  "artist": "Perplexity AI, Inc.",
+  "country": "us",
+  "file": "perplexity.webp"
+ },
+ "elevenlabs": {
+  "id": "elevenlabs",
+  "name": "ElevenLabs: AI Voice Generator",
+  "artist": "ElevenLabs, Inc.",
+  "country": "us",
+  "file": "elevenlabs.webp"
+ },
+ "figma": {
+  "id": "figma",
+  "name": "Figma",
+  "artist": "Figma Inc.",
+  "country": "cn",
+  "file": "figma.webp"
+ },
+ "1password": {
+  "id": "1password",
+  "name": "1Password: Password Manager",
+  "artist": "AgileBits Inc.",
+  "country": "cn",
+  "file": "1password.webp"
+ },
+ "bitwarden": {
+  "id": "bitwarden",
+  "name": "Bitwarden 密码管理器",
+  "artist": "Bitwarden Inc",
+  "country": "cn",
+  "file": "bitwarden.webp"
+ },
+ "lastpass": {
+  "id": "lastpass",
+  "name": "LastPass Password Manager",
+  "artist": "LastPass US LP",
+  "country": "us",
+  "file": "lastpass.webp"
+ },
+ "dashlane": {
+  "id": "dashlane",
+  "name": "Dashlane Password Manager",
+  "artist": "Dashlane",
+  "country": "us",
+  "file": "dashlane.webp"
+ },
+ "nordvpn": {
+  "id": "nordvpn",
+  "name": "NordVPN: VPN Fast & Secure",
+  "artist": "Nordvpn S.A.",
+  "country": "us",
+  "file": "nordvpn.webp"
+ },
+ "expressvpn": {
+  "id": "expressvpn",
+  "name": "ExpressVPN · Secure & Fast VPN",
+  "artist": "Express VPN",
+  "country": "us",
+  "file": "expressvpn.webp"
+ },
+ "surfshark": {
+  "id": "surfshark",
+  "name": "Surfshark VPN: Fast & Private",
+  "artist": "SURFSHARK LTD",
+  "country": "us",
+  "file": "surfshark.webp"
+ },
+ "proton": {
+  "id": "proton",
+  "name": "Proton VPN: Fast & Secure",
+  "artist": "Proton AG",
+  "country": "us",
+  "file": "proton.webp"
+ },
+ "grammarly": {
+  "id": "grammarly",
+  "name": "Grammarly: AI Keyboard & Voice",
+  "artist": "Superhuman Platform Inc",
+  "country": "us",
+  "file": "grammarly.webp"
+ },
+ "discord": {
+  "id": "discord",
+  "name": "Discord - Talk, Play, Hang Out",
+  "artist": "Discord Inc.",
+  "country": "us",
+  "file": "discord.webp"
+ },
+ "instagram": {
+  "id": "instagram",
+  "name": "Instagram",
+  "artist": "Instagram, Inc.",
+  "country": "us",
+  "file": "instagram.webp"
+ },
+ "facebook": {
+  "id": "facebook",
+  "name": "Facebook",
+  "artist": "Meta Platforms, Inc.",
+  "country": "us",
+  "file": "facebook.webp"
+ },
+ "snapchat": {
+  "id": "snapchat",
+  "name": "Snapchat",
+  "artist": "Snap, Inc.",
+  "country": "us",
+  "file": "snapchat.webp"
+ },
+ "pinterest": {
+  "id": "pinterest",
+  "name": "Pinterest",
+  "artist": "Pinterest, Inc.",
+  "country": "us",
+  "file": "pinterest.webp"
+ },
+ "reddit": {
+  "id": "reddit",
+  "name": "Reddit",
+  "artist": "REDDIT, INC.",
+  "country": "us",
+  "file": "reddit.webp"
+ },
+ "wechat": {
+  "id": "wechat",
+  "name": "微信",
+  "artist": "WeChat",
+  "country": "cn",
+  "file": "wechat.webp"
+ },
+ "qq": {
+  "id": "qq",
+  "name": "QQ",
+  "artist": "Tencent Technology (Shenzhen) Company Limited",
+  "country": "cn",
+  "file": "qq.webp"
+ },
+ "sinaweibo": {
+  "id": "sinaweibo",
+  "name": "微博",
+  "artist": "SINA Corporation",
+  "country": "cn",
+  "file": "sinaweibo.webp"
+ },
+ "zhihu": {
+  "id": "zhihu",
+  "name": "知乎",
+  "artist": "Beijing Zhizhetianxia Technology Co., Ltd.",
+  "country": "cn",
+  "file": "zhihu.webp"
+ },
+ "xiaohongshu": {
+  "id": "xiaohongshu",
+  "name": "小红书 - 你的生活兴趣社区",
+  "artist": "Xingin",
+  "country": "cn",
+  "file": "xiaohongshu.webp"
+ },
+ "douban": {
+  "id": "douban",
+  "name": "豆瓣",
+  "artist": "Beijing Douwang Technology Company Limited",
+  "country": "cn",
+  "file": "douban.webp"
+ },
+ "baidu": {
+  "id": "baidu",
+  "name": "百度网盘",
+  "artist": "Beijing Duyou Science and Technology Co.,Ltd.",
+  "country": "cn",
+  "file": "baidu.webp"
+ },
+ "playstation": {
+  "id": "playstation",
+  "name": "PlayStation App",
+  "artist": "PlayStation Mobile Inc.",
+  "country": "us",
+  "file": "playstation.webp"
+ },
+ "xbox": {
+  "id": "xbox",
+  "name": "XBOX",
+  "artist": "Microsoft Corporation",
+  "country": "us",
+  "file": "xbox.webp"
+ },
+ "epicgames": {
+  "id": "epicgames",
+  "name": "Epic Games",
+  "artist": "Epic Games Inc.",
+  "country": "us",
+  "file": "epicgames.webp"
+ },
+ "roblox": {
+  "id": "roblox",
+  "name": "Roblox",
+  "artist": "Roblox Corporation",
+  "country": "us",
+  "file": "roblox.webp"
+ },
+ "duolingo": {
+  "id": "duolingo",
+  "name": "多邻国Duolingo英语日语法语",
+  "artist": "Duolingo",
+  "country": "cn",
+  "file": "duolingo.webp"
+ },
+ "coursera": {
+  "id": "coursera",
+  "name": "Coursera：让您的事业迈上新台阶",
+  "artist": "Coursera",
+  "country": "cn",
+  "file": "coursera.webp"
+ },
+ "udemy": {
+  "id": "udemy",
+  "name": "Udemy Online Video Courses",
+  "artist": "Udemy",
+  "country": "cn",
+  "file": "udemy.webp"
+ },
+ "khanacademy": {
+  "id": "khanacademy",
+  "name": "Khan Academy",
+  "artist": "Khan Academy",
+  "country": "cn",
+  "file": "khanacademy.webp"
+ },
+ "skillshare": {
+  "id": "skillshare",
+  "name": "Skillshare: Creativity Classes",
+  "artist": "Skillshare, Inc.",
+  "country": "us",
+  "file": "skillshare.webp"
+ },
+ "blinkist": {
+  "id": "blinkist",
+  "name": "Blinkist: Book Summaries Daily",
+  "artist": "Blinks Labs",
+  "country": "us",
+  "file": "blinkist.webp"
+ },
+ "calm": {
+  "id": "calm",
+  "name": "Calm",
+  "artist": "Calm.com",
+  "country": "cn",
+  "file": "calm.webp"
+ },
+ "substack": {
+  "id": "substack",
+  "name": "Substack",
+  "artist": "Substack, Inc.",
+  "country": "us",
+  "file": "substack.webp"
+ },
+ "patreon": {
+  "id": "patreon",
+  "name": "Patreon",
+  "artist": "Patreon",
+  "country": "us",
+  "file": "patreon.webp"
+ },
+ "nytimes": {
+  "id": "nytimes",
+  "name": "NYTimes: US and World News",
+  "artist": "The New York Times Company",
+  "country": "us",
+  "file": "nytimes.webp"
+ },
+ "economist": {
+  "id": "economist",
+  "name": "The Economist: News & Analysis",
+  "artist": "The Economist",
+  "country": "us",
+  "file": "economist.webp"
+ },
+ "wikipedia": {
+  "id": "wikipedia",
+  "name": "Wikipedia",
+  "artist": "Wikimedia Foundation",
+  "country": "cn",
+  "file": "wikipedia.webp"
+ },
+ "jd": {
+  "id": "jd",
+  "name": "京东-又好又便宜",
+  "artist": "Beijing Jingdong Century Trading Co., Ltd.",
+  "country": "cn",
+  "file": "jd.webp"
+ },
+ "alipay": {
+  "id": "alipay",
+  "name": "支付宝-你的生活伙伴",
+  "artist": "Alipay (Hangzhou) Technology Co., Ltd.",
+  "country": "cn",
+  "file": "alipay.webp"
+ },
+ "ebay": {
+  "id": "ebay",
+  "name": "eBay 在线购物与交易平台",
+  "artist": "eBay Inc.",
+  "country": "cn",
+  "file": "ebay.webp"
+ },
+ "etsy": {
+  "id": "etsy",
+  "name": "Etsy: Shop from Real People",
+  "artist": "Etsy, Inc.",
+  "country": "us",
+  "file": "etsy.webp"
+ },
+ "airbnb": {
+  "id": "airbnb",
+  "name": "Airbnb 爱彼迎",
+  "artist": "Airbnb, Inc.",
+  "country": "cn",
+  "file": "airbnb.webp"
+ },
+ "nike": {
+  "id": "nike",
+  "name": "Nike 耐克",
+  "artist": "NIKE Commercial (China) Co., Ltd.",
+  "country": "cn",
+  "file": "nike.webp"
+ },
+ "amap": {
+  "id": "amap",
+  "name": "高德地图-高德打车,导航公交地铁出行",
+  "artist": "AutoNavi Information Technology Co. Ltd.",
+  "country": "cn",
+  "file": "amap.webp"
+ },
+ "aliyun": {
+  "id": "aliyun",
+  "name": "阿里云",
+  "artist": "Alibaba Cloud Computing Ltd.",
+  "country": "cn",
+  "file": "aliyun.webp"
+ },
+ "xiaomi": {
+  "id": "xiaomi",
+  "name": "小米商城",
+  "artist": "Beijing Xiaomi Co., Ltd",
+  "country": "cn",
+  "file": "xiaomi.webp"
+ },
+ "max": {
+  "id": "max",
+  "name": "HBO Max: Stream Movies & TV",
+  "artist": "WarnerMedia Global Digital Services, LLC",
+  "country": "us",
+  "file": "max.webp"
+ },
+ "appletv": {
+  "id": "appletv",
+  "name": "Apple TV",
+  "artist": "Apple",
+  "country": "us",
+  "file": "appletv.webp"
+ },
+ "bilibili": {
+  "id": "bilibili",
+  "name": "哔哩哔哩-弹幕番剧直播高清视频",
+  "artist": "bilibili",
+  "country": "cn",
+  "file": "bilibili.webp"
+ },
+ "qqmusic": {
+  "id": "qqmusic",
+  "name": "QQ音乐 - 听我想听",
+  "artist": "Tencent Technology (Shenzhen) Company Limited",
+  "country": "cn",
+  "file": "qqmusic.webp"
+ },
+ "dropbox": {
+  "id": "dropbox",
+  "name": "Dropbox：备份、同步和共享",
+  "artist": "Dropbox, Inc.",
+  "country": "cn",
+  "file": "dropbox.webp"
+ },
+ "notion": {
+  "id": "notion",
+  "name": "Notion: 笔记，任务，AI",
+  "artist": "Notion Labs, Incorporated",
+  "country": "cn",
+  "file": "notion.webp"
+ },
+ "asana": {
+  "id": "asana",
+  "name": "Asana: Work Management",
+  "artist": "Asana, Inc.",
+  "country": "cn",
+  "file": "asana.webp"
+ },
+ "runway": {
+  "id": "runway",
+  "name": "Runway: AI Image & Video",
+  "artist": "runwayml",
+  "country": "us",
+  "file": "runway.webp"
+ },
+ "huggingface": {
+  "id": "huggingface",
+  "name": "HuggingSnap",
+  "artist": "Hugging Face, Inc.",
+  "country": "cn",
+  "file": "huggingface.webp"
+ },
+ "replit": {
+  "id": "replit",
+  "name": "Replit: AI for Work",
+  "artist": "Replit",
+  "country": "us",
+  "file": "replit.webp"
+ },
+ "adobecc": {
+  "id": "adobecc",
+  "name": "Lightroom 照片与视频编辑器",
+  "artist": "Adobe Inc.",
+  "country": "cn",
+  "file": "adobecc.webp"
+ },
+ "canva": {
+  "id": "canva",
+  "name": "Canva可画-AI辅助社媒图片海报一键制作设计工具",
+  "artist": "Canva",
+  "country": "cn",
+  "file": "canva.webp"
+ },
+ "github": {
+  "id": "github",
+  "name": "GitHub",
+  "artist": "GitHub",
+  "country": "us",
+  "file": "github.webp"
+ },
+ "gitlab": {
+  "id": "gitlab",
+  "name": "极狐 GitLab",
+  "artist": "GitLab Information Technology (Hubei) Co., Ltd.",
+  "country": "cn",
+  "file": "gitlab.webp"
+ },
+ "cloudflare": {
+  "id": "cloudflare",
+  "name": "Cloudflare One Agent",
+  "artist": "Cloudflare",
+  "country": "us",
+  "file": "cloudflare.webp"
+ },
+ "digitalocean": {
+  "id": "digitalocean",
+  "name": "Cuttlefish by DigitalOcean",
+  "artist": "DigitalOcean, LLC",
+  "country": "us",
+  "file": "digitalocean.webp"
+ },
+ "telegram": {
+  "id": "telegram",
+  "name": "Telegram Messenger",
+  "artist": "Telegram FZ-LLC",
+  "country": "us",
+  "file": "telegram.webp"
+ },
+ "x": {
+  "id": "x",
+  "name": "X",
+  "artist": "X Corp.",
+  "country": "us",
+  "file": "x.webp"
+ },
+ "slack": {
+  "id": "slack",
+  "name": "Slack",
+  "artist": "Slack Technologies, Inc.",
+  "country": "us",
+  "file": "slack.webp"
+ },
+ "whatsapp": {
+  "id": "whatsapp",
+  "name": "WhatsApp",
+  "artist": "WhatsApp Inc.",
+  "country": "us",
+  "file": "whatsapp.webp"
+ },
+ "tiktok": {
+  "id": "tiktok",
+  "name": "TikTok - Videos, Shop & LIVE",
+  "artist": "TikTok Ltd.",
+  "country": "us",
+  "file": "tiktok.webp"
+ },
+ "nintendoswitch": {
+  "id": "nintendoswitch",
+  "name": "Nintendo Switch App",
+  "artist": "Nintendo Co., Ltd.",
+  "country": "us",
+  "file": "nintendoswitch.webp"
+ },
+ "ea": {
+  "id": "ea",
+  "name": "EA SPORTS App",
+  "artist": "Electronic Arts",
+  "country": "us",
+  "file": "ea.webp"
+ },
+ "masterclass": {
+  "id": "masterclass",
+  "name": "MasterClass: Online Classes",
+  "artist": "MasterClass",
+  "country": "us",
+  "file": "masterclass.webp"
+ },
+ "headspace": {
+  "id": "headspace",
+  "name": "Headspace：Sleep & Meditation",
+  "artist": "Headspace Inc.",
+  "country": "cn",
+  "file": "headspace.webp"
+ },
+ "medium": {
+  "id": "medium",
+  "name": "Medium: Read & Write Stories",
+  "artist": "A Medium Corporation",
+  "country": "us",
+  "file": "medium.webp"
+ },
+ "theguardian": {
+  "id": "theguardian",
+  "name": "The Guardian Editions",
+  "artist": "Guardian News and Media Limited",
+  "country": "us",
+  "file": "theguardian.webp"
+ },
+ "bloomberg": {
+  "id": "bloomberg",
+  "name": "Bloomberg Professional",
+  "artist": "Bloomberg Finance LP",
+  "country": "us",
+  "file": "bloomberg.webp"
+ },
+ "taobao": {
+  "id": "taobao",
+  "name": "淘宝-年货节！",
+  "artist": "浙江淘宝网络有限公司",
+  "country": "cn",
+  "file": "taobao.webp"
+ },
+ "tmall": {
+  "id": "tmall",
+  "name": "天猫 - 大牌折上折，下单返2%",
+  "artist": "浙江天猫网络有限公司",
+  "country": "cn",
+  "file": "tmall.webp"
+ },
+ "pinduoduo": {
+  "id": "pinduoduo",
+  "name": "拼多多 - 多多买菜，百亿补贴",
+  "artist": "上海寻梦信息技术有限公司",
+  "country": "cn",
+  "file": "pinduoduo.webp"
+ },
+ "meituan": {
+  "id": "meituan",
+  "name": "美团-问美团，都安排",
+  "artist": "美团",
+  "country": "cn",
+  "file": "meituan.webp"
+ },
+ "shopify": {
+  "id": "shopify",
+  "name": "Shopify - 您的电子商务商店",
+  "artist": "Shopify Inc.",
+  "country": "cn",
+  "file": "shopify.webp"
+ },
+ "paypal": {
+  "id": "paypal",
+  "name": "PayPal - Pay, Send, Save",
+  "artist": "PayPal, Inc.",
+  "country": "us",
+  "file": "paypal.webp"
+ },
+ "booking": {
+  "id": "booking",
+  "name": "Booking.com: Hotels & Travel",
+  "artist": "Booking.com",
+  "country": "us",
+  "file": "booking.webp"
+ },
+ "uber": {
+  "id": "uber",
+  "name": "Uber - Rides, Eats, Hotels",
+  "artist": "Uber Technologies, Inc.",
+  "country": "us",
+  "file": "uber.webp"
+ },
+ "strava": {
+  "id": "strava",
+  "name": "Strava: Run, Bike, Walk",
+  "artist": "Strava, Inc.",
+  "country": "us",
+  "file": "strava.webp"
+ },
+ "fitbit": {
+  "id": "fitbit",
+  "name": "Google Health (Fitbit)",
+  "artist": "Google",
+  "country": "us",
+  "file": "fitbit.webp"
+ },
+ "didi": {
+  "id": "didi",
+  "name": "滴滴-打车骑车顺风车火车票租车代驾送货加油充电",
+  "artist": "滴滴出行(北京)网络平台技术有限公司",
+  "country": "cn",
+  "file": "didi.webp"
+ },
+ "huawei": {
+  "id": "huawei",
+  "name": "华为云",
+  "artist": "华为云计算",
+  "country": "cn",
+  "file": "huawei.webp"
+ },
+ "kindle": {
+  "id": "kindle",
+  "name": "Amazon Kindle: Reading App",
+  "artist": "AMZN Mobile LLC",
+  "country": "us",
+  "file": "kindle.webp"
+ },
+ "mega": {
+  "id": "mega",
+  "name": "MEGA VPN – Privacy Online",
+  "artist": "Mega Limited",
+  "country": "us",
+  "file": "mega.webp"
+ },
+ "miro": {
+  "id": "miro",
+  "name": "Miro: your visual workspace",
+  "artist": "RealtimeBoard Inc.",
+  "country": "cn",
+  "file": "miro.webp"
+ },
+ "sketch": {
+  "id": "sketch",
+  "name": "Sketch — View and Mirror",
+  "artist": "Sketch B.V.",
+  "country": "cn",
+  "file": "sketch.webp"
+ },
+ "zoom": {
+  "id": "zoom",
+  "name": "Zoom Workplace",
+  "artist": "Zoom Communications, Inc.",
+  "country": "cn",
+  "file": "zoom.webp"
+ },
+ "steam": {
+  "id": "steam",
+  "name": "Steam Mobile",
+  "artist": "Valve",
+  "country": "us",
+  "file": "steam.webp"
+ },
+ "eleme": {
+  "id": "eleme",
+  "name": "淘宝闪购-点外卖更优惠",
+  "artist": "Shanghai Rajax Information Technology Co., Ltd.",
+  "country": "cn",
+  "file": "eleme.webp"
+ },
+ "amazon": {
+  "id": "amazon",
+  "name": "亚马逊购物",
+  "artist": "AMZN Mobile LLC",
+  "country": "cn",
+  "file": "amazon.webp"
+ },
+ "mangotv": {
+  "id": "mangotv",
+  "name": "芒果TV",
+  "artist": "快乐阳光",
+  "country": "cn",
+  "file": "mangotv.webp"
+ },
+ "miguvideo": {
+  "id": "miguvideo",
+  "name": "咪咕视频爱看版",
+  "artist": "咪咕视讯科技有限公司",
+  "country": "cn",
+  "file": "miguvideo.webp"
+ },
+ "xiguavideo": {
+  "id": "xiguavideo",
+  "name": "西瓜视频",
+  "artist": "Beijing Douyin Information Service Co., Ltd.",
+  "country": "cn",
+  "file": "xiguavideo.webp"
+ },
+ "huyalive": {
+  "id": "huyalive",
+  "name": "虎牙直播-游戏互动直播平台",
+  "artist": "广州虎牙信息科技有限公司",
+  "country": "cn",
+  "file": "huyalive.webp"
+ },
+ "douyulive": {
+  "id": "douyulive",
+  "name": "斗鱼-超高清游戏直播视频娱乐平台",
+  "artist": "Wuhan Ouyue Online TV Co.,Ltd.",
+  "country": "cn",
+  "file": "douyulive.webp"
+ },
+ "ppvideo": {
+  "id": "ppvideo",
+  "name": "PP视频-海量电视剧电影综艺视频高清播放",
+  "artist": "Beijing Juxin Wenyang Culture Communication Co., Ltd",
+  "country": "cn",
+  "file": "ppvideo.webp"
+ },
+ "sohutv": {
+  "id": "sohutv",
+  "name": "搜狐视频关注流-美剧短剧漫剧直播",
+  "artist": "Fox Information Technology (Tianjin) Limited",
+  "country": "cn",
+  "file": "sohutv.webp"
+ },
+ "wasutv": {
+  "id": "wasutv",
+  "name": "华数TV+",
+  "artist": "WASU Media Network Co.",
+  "country": "cn",
+  "file": "wasutv.webp"
+ },
+ "leeco": {
+  "id": "leeco",
+  "name": "乐视视频 就视不一样",
+  "artist": "乐视网信息技术(北京)股份有限公司",
+  "country": "cn",
+  "file": "leeco.webp"
+ },
+ "cctv": {
+  "id": "cctv",
+  "name": "央视频",
+  "artist": "Yangshipin",
+  "country": "cn",
+  "file": "cctv.webp"
+ },
+ "hbomax2": {
+  "id": "hbomax2",
+  "name": "HBO Max: Stream Movies & TV",
+  "artist": "WarnerMedia Global Digital Services, LLC",
+  "country": "us",
+  "file": "hbomax2.webp"
+ },
+ "discoveryplus": {
+  "id": "discoveryplus",
+  "name": "discovery+ | Stream TV Shows",
+  "artist": "Discovery Communications",
+  "country": "us",
+  "file": "discoveryplus.webp"
+ },
+ "britbox": {
+  "id": "britbox",
+  "name": "BritBox: The Best British TV",
+  "artist": "BritBox, LLC",
+  "country": "us",
+  "file": "britbox.webp"
+ },
+ "mubi": {
+  "id": "mubi",
+  "name": "MUBI GO: Curated Cinema",
+  "artist": "MUBI, Inc.",
+  "country": "us",
+  "file": "mubi.webp"
+ },
+ "shudder": {
+  "id": "shudder",
+  "name": "Shudder: Horror & Thrillers",
+  "artist": "AMC Networks Inc.",
+  "country": "us",
+  "file": "shudder.webp"
+ },
+ "curiositystream": {
+  "id": "curiositystream",
+  "name": "CuriosityStream",
+  "artist": "CuriosityStream, LLC",
+  "country": "us",
+  "file": "curiositystream.webp"
+ },
+ "nebula": {
+  "id": "nebula",
+  "name": "Nebula⁣",
+  "artist": "Standard",
+  "country": "us",
+  "file": "nebula.webp"
+ },
+ "dropout": {
+  "id": "dropout",
+  "name": "Dropout",
+  "artist": "Connected Ventures, LLC.",
+  "country": "us",
+  "file": "dropout.webp"
+ },
+ "dazn": {
+  "id": "dazn",
+  "name": "DAZN: Stream Live Sports",
+  "artist": "DAZN Limited",
+  "country": "us",
+  "file": "dazn.webp"
+ },
+ "espn": {
+  "id": "espn",
+  "name": "ESPN: Live Sports & Scores",
+  "artist": "Disney",
+  "country": "us",
+  "file": "espn.webp"
+ },
+ "fubo": {
+  "id": "fubo",
+  "name": "Fubo: Watch Live TV & Sports",
+  "artist": "fuboTV Inc.",
+  "country": "us",
+  "file": "fubo.webp"
+ },
+ "sling": {
+  "id": "sling",
+  "name": "Sling: Live TV, Sports & News",
+  "artist": "Sling TV, LLC",
+  "country": "us",
+  "file": "sling.webp"
+ },
+ "philo": {
+  "id": "philo",
+  "name": "Philo: Shows, Movies & Live TV",
+  "artist": "Philo",
+  "country": "us",
+  "file": "philo.webp"
+ },
+ "starz": {
+  "id": "starz",
+  "name": "STARZ",
+  "artist": "Starz Entertainment, LLC",
+  "country": "us",
+  "file": "starz.webp"
+ },
+ "showtime": {
+  "id": "showtime",
+  "name": "Paramount+",
+  "artist": "CBS Interactive",
+  "country": "us",
+  "file": "showtime.webp"
+ },
+ "amcplus": {
+  "id": "amcplus",
+  "name": "AMC+ | TV Shows & Movies",
+  "artist": "AMC Networks Inc.",
+  "country": "us",
+  "file": "amcplus.webp"
+ },
+ "mgmplus": {
+  "id": "mgmplus",
+  "name": "MGM+",
+  "artist": "EPIX Entertainment LLC",
+  "country": "us",
+  "file": "mgmplus.webp"
+ },
+ "nowtv": {
+  "id": "nowtv",
+  "name": "Now 體育",
+  "artist": "Now TV Limited",
+  "country": "us",
+  "file": "nowtv.webp"
+ },
+ "skygo": {
+  "id": "skygo",
+  "name": "SKY TV GUIDE",
+  "artist": "Sky Network Television Limited",
+  "country": "us",
+  "file": "skygo.webp"
+ },
+ "crave": {
+  "id": "crave",
+  "name": "Crave Media",
+  "artist": "Crave Media, LLC",
+  "country": "us",
+  "file": "crave.webp"
+ },
+ "stan": {
+  "id": "stan",
+  "name": "STAN",
+  "artist": "KEOLIS GRAND NANCY",
+  "country": "us",
+  "file": "stan.webp"
+ },
+ "binge": {
+  "id": "binge",
+  "name": "BINGE Movies + TV",
+  "artist": "BINGE Networks, LLC",
+  "country": "us",
+  "file": "binge.webp"
+ },
+ "hotstar": {
+  "id": "hotstar",
+  "name": "Disney+",
+  "artist": "Disney",
+  "country": "us",
+  "file": "hotstar.webp"
+ },
+ "jiocinema": {
+  "id": "jiocinema",
+  "name": "JioCinema – TV & Shows",
+  "artist": "Serhii Mishchuk",
+  "country": "us",
+  "file": "jiocinema.webp"
+ },
+ "sonyliv": {
+  "id": "sonyliv",
+  "name": "Sony LIV",
+  "artist": "SONY PICTURES NETWORKS INDIA PVT LTD",
+  "country": "us",
+  "file": "sonyliv.webp"
+ },
+ "viu": {
+  "id": "viu",
+  "name": "VIU",
+  "artist": "UNIVERSIA ESPANA RED DE UNIVERSIDADES SA",
+  "country": "us",
+  "file": "viu.webp"
+ },
+ "iqiyiintl": {
+  "id": "iqiyiintl",
+  "name": "iQIYI - Dramas, Anime, Shows",
+  "artist": "IQIYI INTERNATIONAL SINGAPORE PTE. LTD.",
+  "country": "us",
+  "file": "iqiyiintl.webp"
+ },
+ "viki": {
+  "id": "viki",
+  "name": "Viki: Asian Dramas, Movies, TV",
+  "artist": "ViKi Inc.",
+  "country": "us",
+  "file": "viki.webp"
+ },
+ "kocowa": {
+  "id": "kocowa",
+  "name": "KOCOWA+: K-Dramas, Movies & TV",
+  "artist": "Wavve Americas, Inc.",
+  "country": "us",
+  "file": "kocowa.webp"
+ },
+ "wavve": {
+  "id": "wavve",
+  "name": "Wavve Boating: GPS, Map, Chart",
+  "artist": "Wavve Boating INC",
+  "country": "us",
+  "file": "wavve.webp"
+ },
+ "watcha": {
+  "id": "watcha",
+  "name": "WATCHA PEDIA",
+  "artist": "Watcha, Inc.",
+  "country": "us",
+  "file": "watcha.webp"
+ },
+ "abema": {
+  "id": "abema",
+  "name": "Abema",
+  "artist": "ASSOCIACAO BENEFICENTE MAXION AMSTED - ABEMA",
+  "country": "us",
+  "file": "abema.webp"
+ },
+ "unext": {
+  "id": "unext",
+  "name": "CGM U-NEXT",
+  "artist": "CodaQ srl",
+  "country": "cn",
+  "file": "unext.webp"
+ },
+ "dmm": {
+  "id": "dmm",
+  "name": "DMMオンラインサロン",
+  "artist": "DMM.com LLC",
+  "country": "us",
+  "file": "dmm.webp"
+ },
+ "niconico": {
+  "id": "niconico",
+  "name": "NICONICO美學家電",
+  "artist": "CHANG HUNG EVERBRIGHT CO., LTD.",
+  "country": "us",
+  "file": "niconico.webp"
+ },
+ "bilibiliintl": {
+  "id": "bilibiliintl",
+  "name": "bilibili - Anime · Video HD",
+  "artist": "BILIBILI SINGAPORE PTE. LTD.",
+  "country": "us",
+  "file": "bilibiliintl.webp"
+ },
+ "acfun": {
+  "id": "acfun",
+  "name": "AcFun-国内弹幕动漫视频第一家",
+  "artist": "北京弹幕网络科技有限公司",
+  "country": "cn",
+  "file": "acfun.webp"
+ },
+ "pipixia": {
+  "id": "pipixia",
+  "name": "皮皮虾传奇",
+  "artist": "妙酷游戏",
+  "country": "cn",
+  "file": "pipixia.webp"
+ },
+ "huya": {
+  "id": "huya",
+  "name": "虎牙助手",
+  "artist": "广州虎牙信息科技有限公司",
+  "country": "cn",
+  "file": "huya.webp"
+ },
+ "yy": {
+  "id": "yy",
+  "name": "YY Circle - Get flexible jobs",
+  "artist": "YY CIRCLE (SG) PRIVATE LIMITED",
+  "country": "us",
+  "file": "yy.webp"
+ },
+ "inke": {
+  "id": "inke",
+  "name": "映客直播-高颜值直播平台",
+  "artist": "Beijing MeeLive Network Technology Co., Ltd.",
+  "country": "cn",
+  "file": "inke.webp"
+ },
+ "momo": {
+  "id": "momo",
+  "name": "MOMO陌陌",
+  "artist": "Beijing Momo Technology Group Co., Ltd.",
+  "country": "cn",
+  "file": "momo.webp"
+ },
+ "tantan": {
+  "id": "tantan",
+  "name": "探探－探索精彩探索爱",
+  "artist": "Tantan Cultural Development (Beijing) Co., Ltd.",
+  "country": "cn",
+  "file": "tantan.webp"
+ },
+ "kugou": {
+  "id": "kugou",
+  "name": "酷狗音乐 - 就是歌多",
+  "artist": "Guangzhou KuGou Technology CO. , LTD",
+  "country": "cn",
+  "file": "kugou.webp"
+ },
+ "kuwo": {
+  "id": "kuwo",
+  "name": "酷我音乐纯净版",
+  "artist": "Kuwo Tianjin Co., Ltd.",
+  "country": "cn",
+  "file": "kuwo.webp"
+ },
+ "migu": {
+  "id": "migu",
+  "name": "咪咕音乐 - 畅听音乐•换彩铃",
+  "artist": "咪咕音乐有限公司",
+  "country": "cn",
+  "file": "migu.webp"
+ },
+ "taihe": {
+  "id": "taihe",
+  "name": "千千音乐-听见你的世界",
+  "artist": "SHENZHEN TAILE CULTURE TECHNOLOGY CO., LTD.",
+  "country": "cn",
+  "file": "taihe.webp"
+ },
+ "qianqian": {
+  "id": "qianqian",
+  "name": "千千音乐-听见你的世界",
+  "artist": "SHENZHEN TAILE CULTURE TECHNOLOGY CO., LTD.",
+  "country": "cn",
+  "file": "qianqian.webp"
+ },
+ "appleclassical": {
+  "id": "appleclassical",
+  "name": "Apple Music Classical",
+  "artist": "Apple",
+  "country": "us",
+  "file": "appleclassical.webp"
+ },
+ "amazonmusic": {
+  "id": "amazonmusic",
+  "name": "Amazon Music: Songs & Podcasts",
+  "artist": "AMZN Mobile LLC",
+  "country": "us",
+  "file": "amazonmusic.webp"
+ },
+ "anghami": {
+  "id": "anghami",
+  "name": "Anghami for Artists",
+  "artist": "Anghami",
+  "country": "us",
+  "file": "anghami.webp"
+ },
+ "jiosaavn": {
+  "id": "jiosaavn",
+  "name": "JioSaavn ArtistOne",
+  "artist": "Saavn Media Limited",
+  "country": "us",
+  "file": "jiosaavn.webp"
+ },
+ "gaana": {
+  "id": "gaana",
+  "name": "Gaana Music - Songs & Podcasts",
+  "artist": "Gamma Gaana Ltd",
+  "country": "us",
+  "file": "gaana.webp"
+ },
+ "linemusic": {
+  "id": "linemusic",
+  "name": "离线音乐播放器 Offline Music Player",
+  "artist": "Md Zakir Hossain",
+  "country": "cn",
+  "file": "linemusic.webp"
+ },
+ "awa": {
+  "id": "awa",
+  "name": "Awa: Learn Kurdish Kurmanji",
+  "artist": "AwaKurmanji",
+  "country": "us",
+  "file": "awa.webp"
+ },
+ "qobuz": {
+  "id": "qobuz",
+  "name": "Qobuz Club",
+  "artist": "Qobuz",
+  "country": "us",
+  "file": "qobuz.webp"
+ },
+ "idagio": {
+  "id": "idagio",
+  "name": "IDAGIO Stream Classical Music",
+  "artist": "IDAGIO GmbH",
+  "country": "us",
+  "file": "idagio.webp"
+ },
+ "bandcamp": {
+  "id": "bandcamp",
+  "name": "Bandcamp",
+  "artist": "Bandcamp",
+  "country": "us",
+  "file": "bandcamp.webp"
+ },
+ "mixcloud": {
+  "id": "mixcloud",
+  "name": "Mixcloud: Music, Mixes & Radio",
+  "artist": "Mixcloud",
+  "country": "us",
+  "file": "mixcloud.webp"
+ },
+ "audiomack": {
+  "id": "audiomack",
+  "name": "Audiomack - Play Music Offline",
+  "artist": "Audiomack, Inc.",
+  "country": "us",
+  "file": "audiomack.webp"
+ },
+ "genius": {
+  "id": "genius",
+  "name": "Genius",
+  "artist": "Global Payments, Inc",
+  "country": "us",
+  "file": "genius.webp"
+ },
+ "shazam": {
+  "id": "shazam",
+  "name": "Shazam: Find Music & Concerts",
+  "artist": "Apple",
+  "country": "us",
+  "file": "shazam.webp"
+ },
+ "musixmatch": {
+  "id": "musixmatch",
+  "name": "Musixmatch Pro",
+  "artist": "musiXmatch srl",
+  "country": "us",
+  "file": "musixmatch.webp"
+ },
+ "ximalaya": {
+  "id": "ximalaya",
+  "name": "喜马拉雅免费版-畅听有声小说相声评书",
+  "artist": "北京喜禾电子科技有限公司",
+  "country": "cn",
+  "file": "ximalaya.webp"
+ },
+ "lizhifm": {
+  "id": "lizhifm",
+  "name": "荔枝新闻",
+  "artist": "Jiangsu Broadcasting Corporation Ltd.",
+  "country": "cn",
+  "file": "lizhifm.webp"
+ },
+ "qingtingfm": {
+  "id": "qingtingfm",
+  "name": "蜻蜓FM「听小说新闻广播电台收音机」相声评书",
+  "artist": "Shanghai MarkPhone Culture Media Co., Ltd.",
+  "country": "cn",
+  "file": "qingtingfm.webp"
+ },
+ "dedao": {
+  "id": "dedao",
+  "name": "得到-课程听书电子书",
+  "artist": "luojilab",
+  "country": "cn",
+  "file": "dedao.webp"
+ },
+ "fanqieaudio": {
+  "id": "fanqieaudio",
+  "name": "番茄畅听-海量小说音乐评书全场畅听",
+  "artist": "Beijing Zhending Technology Co., Ltd.",
+  "country": "cn",
+  "file": "fanqieaudio.webp"
+ },
+ "lanrentingshu": {
+  "id": "lanrentingshu",
+  "name": "懒人听书-有声小说评书相声音乐全畅听",
+  "artist": "Lazyaudio Online Co., Ltd.",
+  "country": "cn",
+  "file": "lanrentingshu.webp"
+ },
+ "podcastapple": {
+  "id": "podcastapple",
+  "name": "Apple Podcasts",
+  "artist": "Apple",
+  "country": "us",
+  "file": "podcastapple.webp"
+ },
+ "pocketcasts": {
+  "id": "pocketcasts",
+  "name": "Pocket Casts: Podcast Player",
+  "artist": "Automattic",
+  "country": "us",
+  "file": "pocketcasts.webp"
+ },
+ "overcast": {
+  "id": "overcast",
+  "name": "Overcast Podcast App",
+  "artist": "Overcast Radio, LLC",
+  "country": "us",
+  "file": "overcast.webp"
+ },
+ "castro": {
+  "id": "castro",
+  "name": "Castro",
+  "artist": "Castro",
+  "country": "us",
+  "file": "castro.webp"
+ },
+ "playerfm": {
+  "id": "playerfm",
+  "name": "Player FM — Podcast App",
+  "artist": "Maple Media Apps, LLC",
+  "country": "us",
+  "file": "playerfm.webp"
+ },
+ "xiaoyuzhou": {
+  "id": "xiaoyuzhou",
+  "name": "小宇宙·一起听播客",
+  "artist": "Ningbo Zhuiguang Network Technology Co., Ltd",
+  "country": "cn",
+  "file": "xiaoyuzhou.webp"
+ },
+ "bilibiliAudio": {
+  "id": "bilibiliAudio",
+  "name": "哔哩哔哩漫画-看漫画小说大全",
+  "artist": "Shanghai Hehehe Culture Communication Co.,Ltd",
+  "country": "cn",
+  "file": "bilibiliAudio.webp"
+ },
+ "qidian": {
+  "id": "qidian",
+  "name": "起点读书-看小说听书的阅读神器",
+  "artist": "起点中文网",
+  "country": "cn",
+  "file": "qidian.webp"
+ },
+ "fanqienovel": {
+  "id": "fanqienovel",
+  "name": "番茄音乐（原畅听音乐）",
+  "artist": "Beijing Zhending Technology Co., Ltd.",
+  "country": "cn",
+  "file": "fanqienovel.webp"
+ },
+ "qimao": {
+  "id": "qimao",
+  "name": "七猫听书-海量完本小说听书神器",
+  "artist": "Shanghai Seven-Cat Culture Media Co.,Ltd.",
+  "country": "cn",
+  "file": "qimao.webp"
+ },
+ "shuqinovel": {
+  "id": "shuqinovel",
+  "name": "书旗小说-看小说大全的电子书阅读神器",
+  "artist": "Zhiyuan Yuedu (Guangzhou) Literature Information Technology Co., Ltd.",
+  "country": "cn",
+  "file": "shuqinovel.webp"
+ },
+ "zhangyue": {
+  "id": "zhangyue",
+  "name": "掌阅 - 引领品质阅读",
+  "artist": "IReader Technology Co., Ltd.",
+  "country": "cn",
+  "file": "zhangyue.webp"
+ },
+ "qqread": {
+  "id": "qqread",
+  "name": "QQ阅读",
+  "artist": "Tencent Mobile Games",
+  "country": "cn",
+  "file": "qqread.webp"
+ },
+ "miguRead": {
+  "id": "miguRead",
+  "name": "咪咕悦看-原咪咕阅读短剧小说听书视频神器",
+  "artist": "Migu Digital Media Co., Ltd.",
+  "country": "cn",
+  "file": "miguRead.webp"
+ },
+ "doubanread": {
+  "id": "doubanread",
+  "name": "豆瓣阅读",
+  "artist": "Beijing Ark Reading Technology Co., Ltd.",
+  "country": "cn",
+  "file": "doubanread.webp"
+ },
+ "kuaikan": {
+  "id": "kuaikan",
+  "name": "哔哩哔哩漫画-看小说漫画大全，追书阅读器！动画番剧原作快看",
+  "artist": "Shanghai Hehehe Culture Communication Co.,Ltd",
+  "country": "us",
+  "file": "kuaikan.webp"
+ },
+ "tencentcomic": {
+  "id": "tencentcomic",
+  "name": "腾讯动漫",
+  "artist": "Tencent Technology (Shanghai) Company Limited",
+  "country": "cn",
+  "file": "tencentcomic.webp"
+ },
+ "bilibicomic": {
+  "id": "bilibicomic",
+  "name": "哔哩哔哩漫画-看漫画小说大全",
+  "artist": "Shanghai Hehehe Culture Communication Co.,Ltd",
+  "country": "cn",
+  "file": "bilibicomic.webp"
+ },
+ "dongmanmanhua": {
+  "id": "dongmanmanhua",
+  "name": "咚漫漫画-漫画人都爱的漫画之家",
+  "artist": "Dongman Entertainment Corporation",
+  "country": "cn",
+  "file": "dongmanmanhua.webp"
+ },
+ "webtoon": {
+  "id": "webtoon",
+  "name": "WEBTOON KR - 네이버 웹툰",
+  "artist": "NAVER WEBTOON Ltd.",
+  "country": "us",
+  "file": "webtoon.webp"
+ },
+ "tapas": {
+  "id": "tapas",
+  "name": "Tapas – Comics and Novels",
+  "artist": "Radish Media",
+  "country": "us",
+  "file": "tapas.webp"
+ },
+ "lezhin": {
+  "id": "lezhin",
+  "name": "Lezhin Comics-Premium Webtoons",
+  "artist": "Lezhin Entertainment",
+  "country": "us",
+  "file": "lezhin.webp"
+ },
+ "mangaplus": {
+  "id": "mangaplus",
+  "name": "MANGA Plus by SHUEISHA",
+  "artist": "SHUEISHA Inc.",
+  "country": "us",
+  "file": "mangaplus.webp"
+ },
+ "viz": {
+  "id": "viz",
+  "name": "VIZ Manga",
+  "artist": "VIZ Media, LLC",
+  "country": "us",
+  "file": "viz.webp"
+ },
+ "comixology": {
+  "id": "comixology",
+  "name": "Amazon Kindle: Reading App",
+  "artist": "AMZN Mobile LLC",
+  "country": "us",
+  "file": "comixology.webp"
+ },
+ "libby": {
+  "id": "libby",
+  "name": "Libby, the library app",
+  "artist": "OverDrive, Inc.",
+  "country": "us",
+  "file": "libby.webp"
+ },
+ "scribd": {
+  "id": "scribd",
+  "name": "Scribd: 170M+ documents",
+  "artist": "Scribd",
+  "country": "us",
+  "file": "scribd.webp"
+ },
+ "everand": {
+  "id": "everand",
+  "name": "Everand: Audiobooks & Ebooks",
+  "artist": "Scribd",
+  "country": "us",
+  "file": "everand.webp"
+ },
+ "kobo": {
+  "id": "kobo",
+  "name": "Kobo Books & Audiobooks",
+  "artist": "Rakuten Kobo Inc.",
+  "country": "us",
+  "file": "kobo.webp"
+ },
+ "nook": {
+  "id": "nook",
+  "name": "Nook Earn App",
+  "artist": "Nook App Inc",
+  "country": "us",
+  "file": "nook.webp"
+ },
+ "googlebooks": {
+  "id": "googlebooks",
+  "name": "Google Play Books & Audiobooks",
+  "artist": "Google",
+  "country": "us",
+  "file": "googlebooks.webp"
+ },
+ "applebooks": {
+  "id": "applebooks",
+  "name": "Apple Books",
+  "artist": "Apple",
+  "country": "us",
+  "file": "applebooks.webp"
+ },
+ "wattpad": {
+  "id": "wattpad",
+  "name": "Wattpad - Read & Write Stories",
+  "artist": "Wattpad Corp",
+  "country": "us",
+  "file": "wattpad.webp"
+ },
+ "webnovel": {
+  "id": "webnovel",
+  "name": "WebNovel - Read Novels & Manga",
+  "artist": "Cloudary Holdings Limited",
+  "country": "us",
+  "file": "webnovel.webp"
+ },
+ "storytel": {
+  "id": "storytel",
+  "name": "Storytel - Audiobooks Library",
+  "artist": "Storytel Sweden AB",
+  "country": "us",
+  "file": "storytel.webp"
+ },
+ "nextory": {
+  "id": "nextory",
+  "name": "Nextory: Audiobooks & E-books",
+  "artist": "Nextory AB",
+  "country": "us",
+  "file": "nextory.webp"
+ },
+ "bookmate": {
+  "id": "bookmate",
+  "name": "BookMate",
+  "artist": "ClearFacts",
+  "country": "us",
+  "file": "bookmate.webp"
+ },
+ "manman": {
+  "id": "manman",
+  "name": "漫漫漫画-B站两不疑全集独家漫画",
+  "artist": "Nanjing Popular Net Books Culture Co.,Ltd",
+  "country": "cn",
+  "file": "manman.webp"
+ },
+ "podian": {
+  "id": "podian",
+  "name": "波点音乐",
+  "artist": "北京闻雨科技有限公司",
+  "country": "cn",
+  "file": "podian.webp"
+ },
+ "aliyundrive": {
+  "id": "aliyundrive",
+  "name": "阿里云盘",
+  "artist": "Hangzhou DuanquNetwork Media Technology Co., Ltd.",
+  "country": "cn",
+  "file": "aliyundrive.webp"
+ },
+ "quarkdrive": {
+  "id": "quarkdrive",
+  "name": "夸克网盘-Live图无损，极速无广",
+  "artist": "广州市动悦信息技术有限公司",
+  "country": "cn",
+  "file": "quarkdrive.webp"
+ },
+ "baidudrive": {
+  "id": "baidudrive",
+  "name": "百度网盘",
+  "artist": "Beijing Duyou Science and Technology Co.,Ltd.",
+  "country": "cn",
+  "file": "baidudrive.webp"
+ },
+ "tianyidrive": {
+  "id": "tianyidrive",
+  "name": "天翼云盘-家庭云•相册共享•云回看",
+  "artist": "天翼数字生活科技有限公司",
+  "country": "cn",
+  "file": "tianyidrive.webp"
+ },
+ "caiyundrive": {
+  "id": "caiyundrive",
+  "name": "中国移动云盘-全民不限速",
+  "artist": "China Mobile Internet Company Limited",
+  "country": "cn",
+  "file": "caiyundrive.webp"
+ },
+ "115drive": {
+  "id": "115drive",
+  "name": "115",
+  "artist": "Guangdong 115 Technology Co., Ltd.",
+  "country": "us",
+  "file": "115drive.webp"
+ },
+ "pcloud": {
+  "id": "pcloud",
+  "name": "pCloud - Cloud Storage",
+  "artist": "PCLOUD LTD",
+  "country": "us",
+  "file": "pcloud.webp"
+ },
+ "sync": {
+  "id": "sync",
+  "name": "Sync - Secure cloud storage",
+  "artist": "Sync.com Inc.",
+  "country": "us",
+  "file": "sync.webp"
+ },
+ "icedrive": {
+  "id": "icedrive",
+  "name": "Icedrive – Cloud Storage",
+  "artist": "Ice Privacy Ltd",
+  "country": "us",
+  "file": "icedrive.webp"
+ },
+ "koofr": {
+  "id": "koofr",
+  "name": "Koofr",
+  "artist": "Koofr",
+  "country": "us",
+  "file": "koofr.webp"
+ },
+ "tresorit": {
+  "id": "tresorit",
+  "name": "Tresorit",
+  "artist": "Tresorit",
+  "country": "us",
+  "file": "tresorit.webp"
+ },
+ "filen": {
+  "id": "filen",
+  "name": "Filen - Cloud Storage",
+  "artist": "Filen Cloud Dienste UG (haftungsbeschraenkt)",
+  "country": "us",
+  "file": "filen.webp"
+ },
+ "internxt": {
+  "id": "internxt",
+  "name": "Internxt",
+  "artist": "Internxt Universal Technologies Sociedad Limitada",
+  "country": "us",
+  "file": "internxt.webp"
+ },
+ "protondrive": {
+  "id": "protondrive",
+  "name": "Proton Drive: Cloud Storage",
+  "artist": "Proton AG",
+  "country": "us",
+  "file": "protondrive.webp"
+ },
+ "yandexdisk": {
+  "id": "yandexdisk",
+  "name": "Yandex Disk secure storage",
+  "artist": "Direct Cursus Computer Systems Trading",
+  "country": "us",
+  "file": "yandexdisk.webp"
+ },
+ "terabox": {
+  "id": "terabox",
+  "name": "TeraBox: 1TB Cloud & AI Space",
+  "artist": "FLEXTECH INC.",
+  "country": "us",
+  "file": "terabox.webp"
+ },
+ "mediafire": {
+  "id": "mediafire",
+  "name": "MediaFire",
+  "artist": "MediaFire",
+  "country": "us",
+  "file": "mediafire.webp"
+ },
+ "weiyun": {
+  "id": "weiyun",
+  "name": "腾讯微云-智能网盘",
+  "artist": "Tencent Technology (Shanghai) Company Limited",
+  "country": "cn",
+  "file": "weiyun.webp"
+ },
+ "jianguoyun": {
+  "id": "jianguoyun",
+  "name": "坚果云-团队必备办公网盘",
+  "artist": "Yicun Network Technology Co. Ltd.",
+  "country": "cn",
+  "file": "jianguoyun.webp"
+ },
+ "samsungcloud": {
+  "id": "samsungcloud",
+  "name": "Samsung S-NET Cloud",
+  "artist": "Samsung Electronics Co., Ltd.",
+  "country": "us",
+  "file": "samsungcloud.webp"
+ },
+ "yuque": {
+  "id": "yuque",
+  "name": "语雀 - 文档笔记和知识库工具",
+  "artist": "蚂蚁金服(杭州)网络技术有限公司",
+  "country": "cn",
+  "file": "yuque.webp"
+ },
+ "wolai": {
+  "id": "wolai",
+  "name": "我来wolai - AI驱动的高效协作",
+  "artist": "上海我云网络科技有限公司",
+  "country": "cn",
+  "file": "wolai.webp"
+ },
+ "flowus": {
+  "id": "flowus",
+  "name": "FlowUs息流-AI文档笔记、知识库、多维表、思维导图项目",
+  "artist": "Coasis (Hangzhou) Technology Co., Ltd",
+  "country": "cn",
+  "file": "flowus.webp"
+ },
+ "shimo": {
+  "id": "shimo",
+  "name": "石墨文档 - 在线文档协作编辑和表格制作",
+  "artist": "ChuXin Tec Co., Ltd.",
+  "country": "cn",
+  "file": "shimo.webp"
+ },
+ "tencentdocs": {
+  "id": "tencentdocs",
+  "name": "腾讯文档",
+  "artist": "Tencent Technology (Shenzhen) Company Limited",
+  "country": "cn",
+  "file": "tencentdocs.webp"
+ },
+ "jinshandocs": {
+  "id": "jinshandocs",
+  "name": "金山文档",
+  "artist": "金山办公软件",
+  "country": "cn",
+  "file": "jinshandocs.webp"
+ },
+ "youdaonote": {
+  "id": "youdaonote",
+  "name": "有道云笔记-笔记扫描效率办公",
+  "artist": "杭州网易竹邮科技有限公司",
+  "country": "cn",
+  "file": "youdaonote.webp"
+ },
+ "bear": {
+  "id": "bear",
+  "name": "Bear Markdown Notes & Journal",
+  "artist": "Shiny Frog Ltd.",
+  "country": "us",
+  "file": "bear.webp"
+ },
+ "ulysses": {
+  "id": "ulysses",
+  "name": "Ulysses",
+  "artist": "Hessam Zahedi",
+  "country": "us",
+  "file": "ulysses.webp"
+ },
+ "iawriter": {
+  "id": "iawriter",
+  "name": "iA Writer: Focused Writing",
+  "artist": "Information Architects AG",
+  "country": "us",
+  "file": "iawriter.webp"
+ },
+ "craft": {
+  "id": "craft",
+  "name": "Craft: Notes, Docs & Tasks",
+  "artist": "Craft Docs Limited",
+  "country": "us",
+  "file": "craft.webp"
+ },
+ "dayone": {
+  "id": "dayone",
+  "name": "Day One: Daily Journal & Diary",
+  "artist": "Bloom Built Inc",
+  "country": "us",
+  "file": "dayone.webp"
+ },
+ "things": {
+  "id": "things",
+  "name": "Things 3",
+  "artist": "Cultured Code GmbH & Co. KG",
+  "country": "us",
+  "file": "things.webp"
+ },
+ "omnifocus": {
+  "id": "omnifocus",
+  "name": "OmniFocus 4",
+  "artist": "The Omni Group",
+  "country": "us",
+  "file": "omnifocus.webp"
+ },
+ "microsofttodo": {
+  "id": "microsofttodo",
+  "name": "Microsoft To Do",
+  "artist": "Microsoft Corporation",
+  "country": "us",
+  "file": "microsofttodo.webp"
+ },
+ "googlekeep": {
+  "id": "googlekeep",
+  "name": "Google Keep - Notes and lists",
+  "artist": "Google",
+  "country": "us",
+  "file": "googlekeep.webp"
+ },
+ "calendly": {
+  "id": "calendly",
+  "name": "Calendly: Meeting Scheduling",
+  "artist": "Calendly",
+  "country": "us",
+  "file": "calendly.webp"
+ },
+ "monday": {
+  "id": "monday",
+  "name": "monday.com - AI Work Platform",
+  "artist": "monday.com Ltd.",
+  "country": "us",
+  "file": "monday.webp"
+ },
+ "clickup": {
+  "id": "clickup",
+  "name": "Brain MAX: AI by ClickUp",
+  "artist": "Mango Technologies, Inc.",
+  "country": "us",
+  "file": "clickup.webp"
+ },
+ "basecamp": {
+  "id": "basecamp",
+  "name": "Basecamp Arena",
+  "artist": "Scorebuilders",
+  "country": "us",
+  "file": "basecamp.webp"
+ },
+ "jira": {
+  "id": "jira",
+  "name": "Jira Data Center",
+  "artist": "Atlassian",
+  "country": "us",
+  "file": "jira.webp"
+ },
+ "confluence": {
+  "id": "confluence",
+  "name": "Confluence Brewing",
+  "artist": "Confluence Brewing",
+  "country": "us",
+  "file": "confluence.webp"
+ },
+ "linear": {
+  "id": "linear",
+  "name": "Linear Mobile",
+  "artist": "Linear",
+  "country": "us",
+  "file": "linear.webp"
+ },
+ "coda": {
+  "id": "coda",
+  "name": "CodaMusic",
+  "artist": "CODA MUSIC, INC.",
+  "country": "us",
+  "file": "coda.webp"
+ },
+ "clickup2": {
+  "id": "clickup2",
+  "name": "Brain MAX: AI by ClickUp",
+  "artist": "Mango Technologies, Inc.",
+  "country": "us",
+  "file": "clickup2.webp"
+ },
+ "smartsheet": {
+  "id": "smartsheet",
+  "name": "Smartsheet: Projects & Teams",
+  "artist": "Smartsheet Inc.",
+  "country": "us",
+  "file": "smartsheet.webp"
+ },
+ "wrike": {
+  "id": "wrike",
+  "name": "Wrike API Tool",
+  "artist": "Mark Tapia",
+  "country": "us",
+  "file": "wrike.webp"
+ },
+ "teamwork": {
+  "id": "teamwork",
+  "name": "Teamworks",
+  "artist": "Teamworks Innovations Inc",
+  "country": "us",
+  "file": "teamwork.webp"
+ },
+ "guru": {
+  "id": "guru",
+  "name": "GuruShots: Photography Game",
+  "artist": "Gurushots Ltd",
+  "country": "us",
+  "file": "guru.webp"
+ },
+ "slab": {
+  "id": "slab",
+  "name": "SlabOS Crew",
+  "artist": "SLABOS SOFTWARE INC.",
+  "country": "us",
+  "file": "slab.webp"
+ },
+ "dropboxpaper": {
+  "id": "dropboxpaper",
+  "name": "Paper",
+  "artist": "Evernote Corporation",
+  "country": "cn",
+  "file": "dropboxpaper.webp"
+ },
+ "goodnotes": {
+  "id": "goodnotes",
+  "name": "Goodnotes: AI Notes, Docs, PDF",
+  "artist": "Goodnotes Limited",
+  "country": "us",
+  "file": "goodnotes.webp"
+ },
+ "notability": {
+  "id": "notability",
+  "name": "Notability: AI Notes & Study",
+  "artist": "Ginger Labs",
+  "country": "us",
+  "file": "notability.webp"
+ },
+ "marginnote": {
+  "id": "marginnote",
+  "name": "MarginNote 3",
+  "artist": "Beijing Yunsi Software Technology Co., Ltd",
+  "country": "us",
+  "file": "marginnote.webp"
+ },
+ "pdfexpert": {
+  "id": "pdfexpert",
+  "name": "PDF Expert: Editor & Reader",
+  "artist": "Readdle Technologies Limited",
+  "country": "us",
+  "file": "pdfexpert.webp"
+ },
+ "adobeacrobat": {
+  "id": "adobeacrobat",
+  "name": "Acrobat Reader: PDF Editor",
+  "artist": "Adobe Inc.",
+  "country": "us",
+  "file": "adobeacrobat.webp"
+ },
+ "foxit": {
+  "id": "foxit",
+  "name": "福昕PDF阅读器",
+  "artist": "福州福昕网络技术有限责任公司",
+  "country": "cn",
+  "file": "foxit.webp"
+ },
+ "camScanner": {
+  "id": "camScanner",
+  "name": "扫描全能王-手机扫描仪 & PDF图片转文字",
+  "artist": "INTSIG Information Co., Ltd",
+  "country": "cn",
+  "file": "camScanner.webp"
+ },
+ "microsoftteams": {
+  "id": "microsoftteams",
+  "name": "Microsoft Teams",
+  "artist": "Microsoft Corporation",
+  "country": "us",
+  "file": "microsoftteams.webp"
+ },
+ "webex": {
+  "id": "webex",
+  "name": "Webex",
+  "artist": "Cisco",
+  "country": "us",
+  "file": "webex.webp"
+ },
+ "gotomeeting": {
+  "id": "gotomeeting",
+  "name": "GoTo",
+  "artist": "GoTo Group, Inc.",
+  "country": "us",
+  "file": "gotomeeting.webp"
+ },
+ "whereby": {
+  "id": "whereby",
+  "name": "Whereby - Video Meetings",
+  "artist": "Video Communication Services AS",
+  "country": "us",
+  "file": "whereby.webp"
+ },
+ "around": {
+  "id": "around",
+  "name": "Around",
+  "artist": "Fahed Aljghine",
+  "country": "us",
+  "file": "around.webp"
+ },
+ "loom": {
+  "id": "loom",
+  "name": "loom: People Search",
+  "artist": "loom search LLC",
+  "country": "us",
+  "file": "loom.webp"
+ },
+ "otter": {
+  "id": "otter",
+  "name": "Otter Transcribe Voice Notes",
+  "artist": "Otter.ai, Inc.",
+  "country": "us",
+  "file": "otter.webp"
+ },
+ "fireflies": {
+  "id": "fireflies",
+  "name": "Fireflies: AI Note Taker",
+  "artist": "Fireflies.ai",
+  "country": "us",
+  "file": "fireflies.webp"
+ },
+ "tencentmeeting": {
+  "id": "tencentmeeting",
+  "name": "腾讯会议-多人实时视频会议软件",
+  "artist": "Tencent Technology (Shanghai) Company Limited",
+  "country": "cn",
+  "file": "tencentmeeting.webp"
+ },
+ "workwechat": {
+  "id": "workwechat",
+  "name": "企业微信",
+  "artist": "Tencent Technology (Shenzhen) Company Limited",
+  "country": "cn",
+  "file": "workwechat.webp"
+ },
+ "qqmail": {
+  "id": "qqmail",
+  "name": "QQ邮箱",
+  "artist": "Tencent Technology (Shenzhen) Company Limited",
+  "country": "cn",
+  "file": "qqmail.webp"
+ },
+ "neteasemail": {
+  "id": "neteasemail",
+  "name": "网易邮箱大师-AI智能邮件助理",
+  "artist": "NetEase (Hangzhou) Network Co., Ltd.",
+  "country": "cn",
+  "file": "neteasemail.webp"
+ },
+ "outlook": {
+  "id": "outlook",
+  "name": "Microsoft Outlook",
+  "artist": "Microsoft Corporation",
+  "country": "us",
+  "file": "outlook.webp"
+ },
+ "gmail": {
+  "id": "gmail",
+  "name": "Gmail - Email by Google",
+  "artist": "Google",
+  "country": "us",
+  "file": "gmail.webp"
+ },
+ "spark": {
+  "id": "spark",
+  "name": "Spark Mail: AI Email Assistant",
+  "artist": "Readdle Technologies Limited",
+  "country": "us",
+  "file": "spark.webp"
+ },
+ "superhuman": {
+  "id": "superhuman",
+  "name": "SUPERHUMAN.",
+  "artist": "Superhuman LLC",
+  "country": "us",
+  "file": "superhuman.webp"
+ },
+ "hey": {
+  "id": "hey",
+  "name": "Hey Banco",
+  "artist": "Hey Banco, S.A. Institucion de Banca Multiple, Banregio Grupo Financiero",
+  "country": "us",
+  "file": "hey.webp"
+ },
+ "protonmail": {
+  "id": "protonmail",
+  "name": "Encrypted Email - Proton Mail",
+  "artist": "Proton AG",
+  "country": "us",
+  "file": "protonmail.webp"
+ },
+ "tutanota": {
+  "id": "tutanota",
+  "name": "Tuta Mail: Secure Email",
+  "artist": "Tutao GmbH",
+  "country": "us",
+  "file": "tutanota.webp"
+ },
+ "fastmail": {
+  "id": "fastmail",
+  "name": "WMail: Email for Fastmail",
+  "artist": "WOW Media UK Ltd",
+  "country": "us",
+  "file": "fastmail.webp"
+ },
+ "gemini": {
+  "id": "gemini",
+  "name": "Google Gemini",
+  "artist": "Google",
+  "country": "us",
+  "file": "gemini.webp"
+ },
+ "copilot": {
+  "id": "copilot",
+  "name": "Microsoft Copilot",
+  "artist": "Microsoft Corporation",
+  "country": "us",
+  "file": "copilot.webp"
+ },
+ "poe": {
+  "id": "poe",
+  "name": "POE Fair Haven",
+  "artist": "Fair Haven Yoga LLC",
+  "country": "us",
+  "file": "poe.webp"
+ },
+ "replika": {
+  "id": "replika",
+  "name": "Replika - AI Friend",
+  "artist": "Luka, Inc.",
+  "country": "us",
+  "file": "replika.webp"
+ },
+ "midjourney": {
+  "id": "midjourney",
+  "name": "Midjourney Lab Assistant",
+  "artist": "Iryna Daniv",
+  "country": "us",
+  "file": "midjourney.webp"
+ },
+ "leonardo": {
+  "id": "leonardo",
+  "name": "Leonardo.Ai - Image Generator",
+  "artist": "Leonardo Interactive Pty Ltd",
+  "country": "us",
+  "file": "leonardo.webp"
+ },
+ "ideogram": {
+  "id": "ideogram",
+  "name": "Ideogram AI - Image Generator",
+  "artist": "Ideogram",
+  "country": "us",
+  "file": "ideogram.webp"
+ },
+ "stable": {
+  "id": "stable",
+  "name": "Stability AI - Video Generator",
+  "artist": "Inam Ullah",
+  "country": "us",
+  "file": "stable.webp"
+ },
+ "suno": {
+  "id": "suno",
+  "name": "Suno - AI Songs & Music Maker",
+  "artist": "Suno, Inc.",
+  "country": "us",
+  "file": "suno.webp"
+ },
+ "udio": {
+  "id": "udio",
+  "name": "Udio AI - Music Maker",
+  "artist": "Thalia Sideri",
+  "country": "us",
+  "file": "udio.webp"
+ },
+ "descript": {
+  "id": "descript",
+  "name": "Descript AI - Video Editor",
+  "artist": "Kira Hryb",
+  "country": "us",
+  "file": "descript.webp"
+ },
+ "capcut": {
+  "id": "capcut",
+  "name": "CapCut: Video & Photo Editor",
+  "artist": "Bytedance Pte. Ltd",
+  "country": "us",
+  "file": "capcut.webp"
+ },
+ "jianying": {
+  "id": "jianying",
+  "name": "剪映 - 抖音官方AI创作神器",
+  "artist": "深圳市脸萌科技有限公司",
+  "country": "cn",
+  "file": "jianying.webp"
+ },
+ "kling": {
+  "id": "kling",
+  "name": "可灵AI - AI图片&视频创作工具",
+  "artist": "Beijing Kling Technology Co. Ltd.",
+  "country": "cn",
+  "file": "kling.webp"
+ },
+ "jimeng": {
+  "id": "jimeng",
+  "name": "即梦AI - 抖音旗下AI图片和视频工具",
+  "artist": "深圳市脸萌科技有限公司",
+  "country": "cn",
+  "file": "jimeng.webp"
+ },
+ "tongyi": {
+  "id": "tongyi",
+  "name": "通义听悟 AI录音转文字实时翻译 实时录音转文字总结助手",
+  "artist": "Sava Mitev",
+  "country": "cn",
+  "file": "tongyi.webp"
+ },
+ "doubao": {
+  "id": "doubao",
+  "name": "豆包 - 生活工作 AI 助手",
+  "artist": "Beijing Chuntian Zhiyun Technology Co., Ltd.",
+  "country": "cn",
+  "file": "doubao.webp"
+ },
+ "kimi": {
+  "id": "kimi",
+  "name": "Kimi-智能问答",
+  "artist": "小鹏 陈",
+  "country": "us",
+  "file": "kimi.webp"
+ },
+ "wenxin": {
+  "id": "wenxin",
+  "name": "文心 - 百度旗下全能AI助手",
+  "artist": "Beijing Baidu Netcom Science & Technology Co.,Ltd",
+  "country": "cn",
+  "file": "wenxin.webp"
+ },
+ "xinghuo": {
+  "id": "xinghuo",
+  "name": "讯飞星火-越用越懂你的AI助手",
+  "artist": "科大讯飞",
+  "country": "cn",
+  "file": "xinghuo.webp"
+ },
+ "zhipu": {
+  "id": "zhipu",
+  "name": "智谱清言 - 一站式解放AI生产力",
+  "artist": "Beijing Knowledge Atlas Technology Joint Stock Company Limited",
+  "country": "cn",
+  "file": "zhipu.webp"
+ },
+ "deepseek": {
+  "id": "deepseek",
+  "name": "DeepSeek - AI Assistant",
+  "artist": "杭州深度求索人工智能基础技术研究有限公司",
+  "country": "us",
+  "file": "deepseek.webp"
+ },
+ "yuanbao": {
+  "id": "yuanbao",
+  "name": "元宝-腾讯全能AI助手",
+  "artist": "Tencent Technology (Shenzhen) Company Limited",
+  "country": "cn",
+  "file": "yuanbao.webp"
+ },
+ "jasper": {
+  "id": "jasper",
+  "name": "Jasper",
+  "artist": "Aidar Seiilkhanov",
+  "country": "us",
+  "file": "jasper.webp"
+ },
+ "copyai": {
+  "id": "copyai",
+  "name": "Copy AI: Content Script Writer",
+  "artist": "Amarok Technologies Inc.",
+  "country": "us",
+  "file": "copyai.webp"
+ },
+ "quillbot": {
+  "id": "quillbot",
+  "name": "Quillbot-AI Writing & Keyboard",
+  "artist": "QuillBot, a Learneo Inc. business",
+  "country": "us",
+  "file": "quillbot.webp"
+ },
+ "wordtune": {
+  "id": "wordtune",
+  "name": "Wordtune: AI Writing Keyboard",
+  "artist": "AI21 Labs, Inc.",
+  "country": "us",
+  "file": "wordtune.webp"
+ },
+ "socratic": {
+  "id": "socratic",
+  "name": "Socratic +",
+  "artist": "Yalpai Corporation Limited",
+  "country": "us",
+  "file": "socratic.webp"
+ },
+ "photomath": {
+  "id": "photomath",
+  "name": "Photomath",
+  "artist": "Google",
+  "country": "us",
+  "file": "photomath.webp"
+ },
+ "elsa": {
+  "id": "elsa",
+  "name": "ELSA Speak - English Learning",
+  "artist": "Elsa Corp",
+  "country": "us",
+  "file": "elsa.webp"
+ },
+ "speak": {
+  "id": "speak",
+  "name": "Speak: Language Learning",
+  "artist": "Speakeasy Labs",
+  "country": "us",
+  "file": "speak.webp"
+ },
+ "preply": {
+  "id": "preply",
+  "name": "Preply",
+  "artist": "Dominic Geraci",
+  "country": "us",
+  "file": "preply.webp"
+ },
+ "italki": {
+  "id": "italki",
+  "name": "italki - Language Learning",
+  "artist": "italki HK Limited",
+  "country": "us",
+  "file": "italki.webp"
+ },
+ "cambly": {
+  "id": "cambly",
+  "name": "Cambly – Learn English",
+  "artist": "Cambly, Inc.",
+  "country": "us",
+  "file": "cambly.webp"
+ },
+ "runwayml": {
+  "id": "runwayml",
+  "name": "Runway: AI Image & Video",
+  "artist": "runwayml",
+  "country": "us",
+  "file": "runwayml.webp"
+ },
+ "pika": {
+  "id": "pika",
+  "name": "Pika - AI Video",
+  "artist": "Mellis, Inc.",
+  "country": "us",
+  "file": "pika.webp"
+ },
+ "luma": {
+  "id": "luma",
+  "name": "Luma AI - Photo Editor & Maker",
+  "artist": "ApexAI Tech Limited",
+  "country": "us",
+  "file": "luma.webp"
+ },
+ "heygen": {
+  "id": "heygen",
+  "name": "HeyGen erator - Synthesia",
+  "artist": "SSoftTeam OU",
+  "country": "us",
+  "file": "heygen.webp"
+ },
+ "synthesia": {
+  "id": "synthesia",
+  "name": "Synthesia AI: Avatar Video",
+  "artist": "Valters Priede",
+  "country": "us",
+  "file": "synthesia.webp"
+ },
+ "firefly": {
+  "id": "firefly",
+  "name": "Adobe Firefly: AI Generator",
+  "artist": "Adobe Inc.",
+  "country": "us",
+  "file": "firefly.webp"
+ },
+ "gamma": {
+  "id": "gamma",
+  "name": "Gamma: AI Slides & Design",
+  "artist": "Gamma Tech, Inc.",
+  "country": "us",
+  "file": "gamma.webp"
+ },
+ "beautifulai": {
+  "id": "beautifulai",
+  "name": "Beautiful AI",
+  "artist": "Ivan Gonzalez",
+  "country": "us",
+  "file": "beautifulai.webp"
+ },
+ "tome": {
+  "id": "tome",
+  "name": "tome. (the writing toolkit)",
+  "artist": "Skybridge Editorial",
+  "country": "us",
+  "file": "tome.webp"
+ },
+ "elicit": {
+  "id": "elicit",
+  "name": "Mint Opinion",
+  "artist": "Elicit Research & Analyics Ltd",
+  "country": "us",
+  "file": "elicit.webp"
+ },
+ "consensus": {
+  "id": "consensus",
+  "name": "Consensus",
+  "artist": "Agata Siuchniska",
+  "country": "us",
+  "file": "consensus.webp"
+ },
+ "procreate": {
+  "id": "procreate",
+  "name": "Procreate Pocket",
+  "artist": "Savage Interactive Pty Ltd",
+  "country": "us",
+  "file": "procreate.webp"
+ },
+ "pixelmator": {
+  "id": "pixelmator",
+  "name": "Pixelmator Classic iOS",
+  "artist": "Apple",
+  "country": "us",
+  "file": "pixelmator.webp"
+ },
+ "vsco": {
+  "id": "vsco",
+  "name": "VSCO: Photo & Video Editor",
+  "artist": "Visual Supply Company",
+  "country": "us",
+  "file": "vsco.webp"
+ },
+ "lightroom": {
+  "id": "lightroom",
+  "name": "Lightroom Photo Editor & Video",
+  "artist": "Adobe Inc.",
+  "country": "us",
+  "file": "lightroom.webp"
+ },
+ "photoshop": {
+  "id": "photoshop",
+  "name": "Adobe Photoshop: Photo Editor",
+  "artist": "Adobe Inc.",
+  "country": "us",
+  "file": "photoshop.webp"
+ },
+ "illustrator": {
+  "id": "illustrator",
+  "name": "Adobe Capture: Illustrator, Ps",
+  "artist": "Adobe Inc.",
+  "country": "us",
+  "file": "illustrator.webp"
+ },
+ "premiere": {
+  "id": "premiere",
+  "name": "Adobe Premiere: Video Editor",
+  "artist": "Adobe Inc.",
+  "country": "us",
+  "file": "premiere.webp"
+ },
+ "aftereffects": {
+  "id": "aftereffects",
+  "name": "Shot Fx - After Effects Video",
+  "artist": "鼎 王",
+  "country": "us",
+  "file": "aftereffects.webp"
+ },
+ "snapseed": {
+  "id": "snapseed",
+  "name": "Snapseed: Photo Editor, Camera",
+  "artist": "Google",
+  "country": "us",
+  "file": "snapseed.webp"
+ },
+ "xingtu": {
+  "id": "xingtu",
+  "name": "醒图 - 全能修图神器",
+  "artist": "深圳市脸萌科技有限公司",
+  "country": "cn",
+  "file": "xingtu.webp"
+ },
+ "meitu": {
+  "id": "meitu",
+  "name": "美图秀秀:视频/图片/Live人像精修工具",
+  "artist": "Meitu Technology Co., Ltd.",
+  "country": "cn",
+  "file": "meitu.webp"
+ },
+ "facetune": {
+  "id": "facetune",
+  "name": "Facetune: Photo & Video Editor",
+  "artist": "Lightricks Ltd.",
+  "country": "us",
+  "file": "facetune.webp"
+ },
+ "remini": {
+  "id": "remini",
+  "name": "Remini-Schools & ECC",
+  "artist": "Raz Wasserstein",
+  "country": "us",
+  "file": "remini.webp"
+ },
+ "picsart": {
+  "id": "picsart",
+  "name": "Picsart AI Photo Editor, Video",
+  "artist": "PicsArt, Inc.",
+  "country": "us",
+  "file": "picsart.webp"
+ },
+ "photoroom": {
+  "id": "photoroom",
+  "name": "Photoroom: AI Photo & Video",
+  "artist": "Photoroom",
+  "country": "us",
+  "file": "photoroom.webp"
+ },
+ "removeBg": {
+  "id": "removeBg",
+  "name": "Remove.bg",
+  "artist": "Microloop IT Solutions LLP",
+  "country": "us",
+  "file": "removeBg.webp"
+ },
+ "gaoding": {
+  "id": "gaoding",
+  "name": "稿定设计 - 电商社媒封面海报创作神器",
+  "artist": "Gaoding (Xiamen) Technology Co., Ltd.",
+  "country": "cn",
+  "file": "gaoding.webp"
+ },
+ "chuangkit": {
+  "id": "chuangkit",
+  "name": "创客贴设计-AI海报图片设计，一键p图拼图修图抠图照片美化",
+  "artist": "北京艺源酷科技有限公司",
+  "country": "cn",
+  "file": "chuangkit.webp"
+ },
+ "framer": {
+  "id": "framer",
+  "name": "FrameR",
+  "artist": "Florentin Erge",
+  "country": "us",
+  "file": "framer.webp"
+ },
+ "webflow": {
+  "id": "webflow",
+  "name": "Phoneflow - Webflow on Phone",
+  "artist": "Com des Lézards",
+  "country": "us",
+  "file": "webflow.webp"
+ },
+ "squarespace": {
+  "id": "squarespace",
+  "name": "Acuity: Appointment Scheduler",
+  "artist": "Squarespace, Inc.",
+  "country": "us",
+  "file": "squarespace.webp"
+ },
+ "wix": {
+  "id": "wix",
+  "name": "Wix - Website Builder",
+  "artist": "Wix.com Inc.",
+  "country": "us",
+  "file": "wix.webp"
+ },
+ "wordpress": {
+  "id": "wordpress",
+  "name": "WordPress App Buillder",
+  "artist": "MageComp",
+  "country": "us",
+  "file": "wordpress.webp"
+ },
+ "dribbble": {
+  "id": "dribbble",
+  "name": "SlamDunk - Dribbble client",
+  "artist": "Aditya Neelkanth",
+  "country": "us",
+  "file": "dribbble.webp"
+ },
+ "behance": {
+  "id": "behance",
+  "name": "Behance – Creative Portfolios",
+  "artist": "Adobe Inc.",
+  "country": "us",
+  "file": "behance.webp"
+ },
+ "unsplash": {
+  "id": "unsplash",
+  "name": "Unsplash",
+  "artist": "Unsplash Inc",
+  "country": "us",
+  "file": "unsplash.webp"
+ },
+ "pexels": {
+  "id": "pexels",
+  "name": "Pexels",
+  "artist": "Canva Germany GmbH",
+  "country": "us",
+  "file": "pexels.webp"
+ },
+ "shutterstock": {
+  "id": "shutterstock",
+  "name": "Shutterstock - Stock Photos",
+  "artist": "Shutterstock Inc.",
+  "country": "us",
+  "file": "shutterstock.webp"
+ },
+ "envato": {
+  "id": "envato",
+  "name": "Envato: Creative Asset Toolkit",
+  "artist": "Dariia Varakuta",
+  "country": "us",
+  "file": "envato.webp"
+ },
+ "freepik": {
+  "id": "freepik",
+  "name": "Magnific - AI Video Generator",
+  "artist": "Freepik Company S.L.U.",
+  "country": "us",
+  "file": "freepik.webp"
+ },
+ "icons8": {
+  "id": "icons8",
+  "name": "Aesthetic Icons",
+  "artist": "Icons8 LLC",
+  "country": "us",
+  "file": "icons8.webp"
+ },
+ "huaban": {
+  "id": "huaban",
+  "name": "花瓣视频剪辑",
+  "artist": "天宇 毛",
+  "country": "cn",
+  "file": "huaban.webp"
+ },
+ "zcool": {
+  "id": "zcool",
+  "name": "ZCOOL站酷 - 设计师赚钱、找灵感、看资讯社区",
+  "artist": "北京站酷网络科技有限公司",
+  "country": "cn",
+  "file": "zcool.webp"
+ },
+ "500px": {
+  "id": "500px",
+  "name": "500px-Photo Sharing Community",
+  "artist": "500px",
+  "country": "us",
+  "file": "500px.webp"
+ },
+ "flickr": {
+  "id": "flickr",
+  "name": "Flickr",
+  "artist": "Flickr, Inc.",
+  "country": "us",
+  "file": "flickr.webp"
+ },
+ "darkroom": {
+  "id": "darkroom",
+  "name": "Darkroom Streaming",
+  "artist": "Synergetic Distribution, LLC",
+  "country": "us",
+  "file": "darkroom.webp"
+ },
+ "halide": {
+  "id": "halide",
+  "name": "Halide Mark III - Pro Camera",
+  "artist": "Lux Optics Incorporated",
+  "country": "us",
+  "file": "halide.webp"
+ },
+ "filmic": {
+  "id": "filmic",
+  "name": "Filmic Pro－Video Camera",
+  "artist": "BENDING SPOONS OPERATIONS SPA",
+  "country": "us",
+  "file": "filmic.webp"
+ },
+ "lumafusion": {
+  "id": "lumafusion",
+  "name": "LumaFusion",
+  "artist": "Luma Touch LLC",
+  "country": "us",
+  "file": "lumafusion.webp"
+ },
+ "davinci": {
+  "id": "davinci",
+  "name": "DaVinci - Image Generator AI",
+  "artist": "HUBX",
+  "country": "us",
+  "file": "davinci.webp"
+ },
+ "finalcut": {
+  "id": "finalcut",
+  "name": "Final Cut Camera",
+  "artist": "Apple",
+  "country": "us",
+  "file": "finalcut.webp"
+ },
+ "logicpro": {
+  "id": "logicpro",
+  "name": "Limiter for Logic Pro",
+  "artist": "Indigogo",
+  "country": "us",
+  "file": "logicpro.webp"
+ },
+ "ableton": {
+  "id": "ableton",
+  "name": "Ableton Note",
+  "artist": "Ableton AG",
+  "country": "us",
+  "file": "ableton.webp"
+ },
+ "jetbrains": {
+  "id": "jetbrains",
+  "name": "JetBrains Air",
+  "artist": "JetBrains",
+  "country": "us",
+  "file": "jetbrains.webp"
+ },
+ "webstorm": {
+  "id": "webstorm",
+  "name": "LAK SilverHub",
+  "artist": "Webstormers IT Services Private Limited",
+  "country": "cn",
+  "file": "webstorm.webp"
+ },
+ "cursor": {
+  "id": "cursor",
+  "name": "CURSOR",
+  "artist": "CURSOR Software AG",
+  "country": "cn",
+  "file": "cursor.webp"
+ },
+ "windsurf": {
+  "id": "windsurf",
+  "name": "Windsurf Magazine",
+  "artist": "Magzter Inc.",
+  "country": "us",
+  "file": "windsurf.webp"
+ },
+ "postman": {
+  "id": "postman",
+  "name": "Postman Driver",
+  "artist": "Postman SH.P.K.",
+  "country": "us",
+  "file": "postman.webp"
+ },
+ "docker": {
+  "id": "docker",
+  "name": "Docker Handbook",
+  "artist": "Mikhail Shmarov",
+  "country": "us",
+  "file": "docker.webp"
+ },
+ "kubernetes": {
+  "id": "kubernetes",
+  "name": "Nautik for Kubernetes",
+  "artist": "DWRPD Software UG haftungsbeschraenkt",
+  "country": "us",
+  "file": "kubernetes.webp"
+ },
+ "aws": {
+  "id": "aws",
+  "name": "AWS Console",
+  "artist": "AMZN Mobile LLC",
+  "country": "us",
+  "file": "aws.webp"
+ },
+ "azure": {
+  "id": "azure",
+  "name": "Microsoft Azure",
+  "artist": "Microsoft Corporation",
+  "country": "us",
+  "file": "azure.webp"
+ },
+ "googlecloud": {
+  "id": "googlecloud",
+  "name": "Google Cloud",
+  "artist": "Google",
+  "country": "us",
+  "file": "googlecloud.webp"
+ },
+ "tencentcloud": {
+  "id": "tencentcloud",
+  "name": "腾讯云IM",
+  "artist": "Tencent Technology (Shanghai) Company Limited",
+  "country": "cn",
+  "file": "tencentcloud.webp"
+ },
+ "huaweicloud": {
+  "id": "huaweicloud",
+  "name": "华为云",
+  "artist": "华为云计算",
+  "country": "cn",
+  "file": "huaweicloud.webp"
+ },
+ "volcengine": {
+  "id": "volcengine",
+  "name": "火山Ai - 2026全新引擎引领科技",
+  "artist": "武成 黄",
+  "country": "us",
+  "file": "volcengine.webp"
+ },
+ "netlify": {
+  "id": "netlify",
+  "name": "Dashify for Netlify.com",
+  "artist": "FarFetched",
+  "country": "us",
+  "file": "netlify.webp"
+ },
+ "railway": {
+  "id": "railway",
+  "name": "Railway",
+  "artist": "RailwayApp",
+  "country": "us",
+  "file": "railway.webp"
+ },
+ "render": {
+  "id": "render",
+  "name": "Render Networks",
+  "artist": "Render Networks",
+  "country": "us",
+  "file": "render.webp"
+ },
+ "heroku": {
+  "id": "heroku",
+  "name": "HerokuMng",
+  "artist": "Kolosek IT",
+  "country": "us",
+  "file": "heroku.webp"
+ },
+ "supabase": {
+  "id": "supabase",
+  "name": "Supanow for Supabase",
+  "artist": "Khaleel Shaheen",
+  "country": "us",
+  "file": "supabase.webp"
+ },
+ "firebase": {
+  "id": "firebase",
+  "name": "Firebase Pusher",
+  "artist": "Pavlo Kravchenko",
+  "country": "us",
+  "file": "firebase.webp"
+ },
+ "mongodb": {
+  "id": "mongodb",
+  "name": "MongoDB Client: DB GUI",
+  "artist": "Serhan Cetin",
+  "country": "us",
+  "file": "mongodb.webp"
+ },
+ "redis": {
+  "id": "redis",
+  "name": "Redis Sales Kickoff",
+  "artist": "Redis Inc.",
+  "country": "us",
+  "file": "redis.webp"
+ },
+ "datadog": {
+  "id": "datadog",
+  "name": "Datadog",
+  "artist": "Datadog, Inc.",
+  "country": "us",
+  "file": "datadog.webp"
+ },
+ "sentry": {
+  "id": "sentry",
+  "name": "Sentry",
+  "artist": "S. B. ELECTRONIC SYSTEMS LIMITED",
+  "country": "us",
+  "file": "sentry.webp"
+ },
+ "grafana": {
+  "id": "grafana",
+  "name": "Grafana",
+  "artist": "Grafana Labs",
+  "country": "us",
+  "file": "grafana.webp"
+ },
+ "bitbucket": {
+  "id": "bitbucket",
+  "name": "GitApp for Bitbucket",
+  "artist": "Kirubakaran Manimaran",
+  "country": "us",
+  "file": "bitbucket.webp"
+ },
+ "gitee": {
+  "id": "gitee",
+  "name": "GiteeClient",
+  "artist": "广建 徐",
+  "country": "us",
+  "file": "gitee.webp"
+ },
+ "coding": {
+  "id": "coding",
+  "name": "SideMe: Learn Coding",
+  "artist": "JASON TIM TRISTAN PRADEAU",
+  "country": "us",
+  "file": "coding.webp"
+ },
+ "leetcode": {
+  "id": "leetcode",
+  "name": "力扣 LeetCode",
+  "artist": "领扣网络",
+  "country": "cn",
+  "file": "leetcode.webp"
+ },
+ "codecademy": {
+  "id": "codecademy",
+  "name": "Codecademy Go",
+  "artist": "Codecademy, LLC",
+  "country": "us",
+  "file": "codecademy.webp"
+ },
+ "datacamp": {
+  "id": "datacamp",
+  "name": "DataCamp: Learn AI/Python/Code",
+  "artist": "Datacamp",
+  "country": "us",
+  "file": "datacamp.webp"
+ },
+ "pluralsight": {
+  "id": "pluralsight",
+  "name": "Pluralsight",
+  "artist": "Pluralsight",
+  "country": "us",
+  "file": "pluralsight.webp"
+ },
+ "frontendmasters": {
+  "id": "frontendmasters",
+  "name": "Frontend Pro",
+  "artist": "Ozan Ocak",
+  "country": "us",
+  "file": "frontendmasters.webp"
+ },
+ "egghead": {
+  "id": "egghead",
+  "name": "EggHead - Scroll & Learn",
+  "artist": "Michael Gorman",
+  "country": "us",
+  "file": "egghead.webp"
+ },
+ "laracasts": {
+  "id": "laracasts",
+  "name": "Laracasts Courses",
+  "artist": "Jeffrey Way",
+  "country": "us",
+  "file": "laracasts.webp"
+ },
+ "tower": {
+  "id": "tower",
+  "name": "Tower War - Tactical Conquest",
+  "artist": "SayGames LTD",
+  "country": "us",
+  "file": "tower.webp"
+ },
+ "tableplus": {
+  "id": "tableplus",
+  "name": "TablePlus - Database Client",
+  "artist": "TablePlus Inc",
+  "country": "us",
+  "file": "tableplus.webp"
+ },
+ "navicat": {
+  "id": "navicat",
+  "name": "Navicater",
+  "artist": "Navicater Inc.",
+  "country": "us",
+  "file": "navicat.webp"
+ },
+ "figmaDev": {
+  "id": "figmaDev",
+  "name": "Figma",
+  "artist": "Figma Inc.",
+  "country": "us",
+  "file": "figmaDev.webp"
+ },
+ "epic": {
+  "id": "epic",
+  "name": "Epic Games",
+  "artist": "Epic Games Inc.",
+  "country": "us",
+  "file": "epic.webp"
+ },
+ "battlenet": {
+  "id": "battlenet",
+  "name": "Battle.net",
+  "artist": "Blizzard Entertainment, Inc.",
+  "country": "us",
+  "file": "battlenet.webp"
+ },
+ "origin": {
+  "id": "origin",
+  "name": "EA Racenet",
+  "artist": "Electronic Arts",
+  "country": "us",
+  "file": "origin.webp"
+ },
+ "stadia": {
+  "id": "stadia",
+  "name": "Stadia Scout",
+  "artist": "CODY MITCHELL FRIEDRICH",
+  "country": "us",
+  "file": "stadia.webp"
+ },
+ "luna": {
+  "id": "luna",
+  "name": "Luna Controller",
+  "artist": "AMZN Mobile LLC",
+  "country": "us",
+  "file": "luna.webp"
+ },
+ "applearcade": {
+  "id": "applearcade",
+  "name": "UNO: Arcade Edition™",
+  "artist": "Mattel Game Studios US, Inc.",
+  "country": "us",
+  "file": "applearcade.webp"
+ },
+ "taptap": {
+  "id": "taptap",
+  "name": "TapTap",
+  "artist": "TapTap Pte Ltd",
+  "country": "us",
+  "file": "taptap.webp"
+ },
+ "steamchina": {
+  "id": "steamchina",
+  "name": "超级蒸汽 - 专业的游戏折扣查询工具",
+  "artist": "VGN Media Co. LTD",
+  "country": "cn",
+  "file": "steamchina.webp"
+ },
+ "genshin": {
+  "id": "genshin",
+  "name": "原神",
+  "artist": "miHoYo Games",
+  "country": "cn",
+  "file": "genshin.webp"
+ },
+ "honkaistarrail": {
+  "id": "honkaistarrail",
+  "name": "崩坏：星穹铁道",
+  "artist": "miHoYo Games",
+  "country": "cn",
+  "file": "honkaistarrail.webp"
+ },
+ "zenless": {
+  "id": "zenless",
+  "name": "绝区零",
+  "artist": "miHoYo Games",
+  "country": "cn",
+  "file": "zenless.webp"
+ },
+ "honkai3": {
+  "id": "honkai3",
+  "name": "崩坏3",
+  "artist": "miHoYo Games",
+  "country": "cn",
+  "file": "honkai3.webp"
+ },
+ "arknights": {
+  "id": "arknights",
+  "name": "明日方舟",
+  "artist": "Shanghai Hypergryph Network Technology Co., Ltd.",
+  "country": "cn",
+  "file": "arknights.webp"
+ },
+ "wuthering": {
+  "id": "wuthering",
+  "name": "鸣潮：永明的烬焰",
+  "artist": "库洛游戏",
+  "country": "cn",
+  "file": "wuthering.webp"
+ },
+ "kingofglory": {
+  "id": "kingofglory",
+  "name": "王者荣耀",
+  "artist": "Shenzhen Tencent Tianyou Technology Ltd",
+  "country": "cn",
+  "file": "kingofglory.webp"
+ },
+ "peacekeeper": {
+  "id": "peacekeeper",
+  "name": "和平精英",
+  "artist": "Shenzhen Tencent Tianyou Technology Ltd",
+  "country": "cn",
+  "file": "peacekeeper.webp"
+ },
+ "leagueoflegends": {
+  "id": "leagueoflegends",
+  "name": "英雄联盟手游",
+  "artist": "Shenzhen Tencent Tianyou Technology Ltd",
+  "country": "cn",
+  "file": "leagueoflegends.webp"
+ },
+ "teamfight": {
+  "id": "teamfight",
+  "name": "金铲铲之战",
+  "artist": "Shenzhen Tencent Tianyou Technology Ltd",
+  "country": "cn",
+  "file": "teamfight.webp"
+ },
+ "identityv": {
+  "id": "identityv",
+  "name": "第五人格",
+  "artist": "网易移动游戏",
+  "country": "cn",
+  "file": "identityv.webp"
+ },
+ "onmyoji": {
+  "id": "onmyoji",
+  "name": "阴阳师",
+  "artist": "网易移动游戏",
+  "country": "cn",
+  "file": "onmyoji.webp"
+ },
+ "fortnite": {
+  "id": "fortnite",
+  "name": "Fortnite",
+  "artist": "Epic Games Inc.",
+  "country": "us",
+  "file": "fortnite.webp"
+ },
+ "minecraft": {
+  "id": "minecraft",
+  "name": "Minecraft Education",
+  "artist": "Mojang",
+  "country": "us",
+  "file": "minecraft.webp"
+ },
+ "pubgmobile": {
+  "id": "pubgmobile",
+  "name": "PUBG MOBILE",
+  "artist": "Tencent Mobile International Limited",
+  "country": "us",
+  "file": "pubgmobile.webp"
+ },
+ "codmobile": {
+  "id": "codmobile",
+  "name": "Call of Duty®: Mobile",
+  "artist": "Activision Publishing, Inc.",
+  "country": "us",
+  "file": "codmobile.webp"
+ },
+ "clashofclans": {
+  "id": "clashofclans",
+  "name": "部落冲突：皇室战争（CR）",
+  "artist": "Shenzhen Tencent Tianyou Technology Ltd",
+  "country": "cn",
+  "file": "clashofclans.webp"
+ },
+ "clashroyale": {
+  "id": "clashroyale",
+  "name": "部落冲突：皇室战争（CR）",
+  "artist": "Shenzhen Tencent Tianyou Technology Ltd",
+  "country": "cn",
+  "file": "clashroyale.webp"
+ },
+ "brawlstars": {
+  "id": "brawlstars",
+  "name": "荒野乱斗",
+  "artist": "Shenzhen Tencent Tianyou Technology Ltd",
+  "country": "cn",
+  "file": "brawlstars.webp"
+ },
+ "candycrush": {
+  "id": "candycrush",
+  "name": "Candy Crush Saga",
+  "artist": "King",
+  "country": "us",
+  "file": "candycrush.webp"
+ },
+ "pokemonGo": {
+  "id": "pokemonGo",
+  "name": "Pokémon GO",
+  "artist": "Scopely Explore, Inc.",
+  "country": "us",
+  "file": "pokemonGo.webp"
+ },
+ "diablo": {
+  "id": "diablo",
+  "name": "暗黑破坏神：不朽",
+  "artist": "网易移动游戏",
+  "country": "cn",
+  "file": "diablo.webp"
+ },
+ "worldofwarcraft": {
+  "id": "worldofwarcraft",
+  "name": "《魔兽世界：无限》天赋模拟器",
+  "artist": "David Barton",
+  "country": "cn",
+  "file": "worldofwarcraft.webp"
+ },
+ "hearthstone": {
+  "id": "hearthstone",
+  "name": "炉石传说：魔兽英雄传",
+  "artist": "Blizzard Entertainment, Inc.",
+  "country": "cn",
+  "file": "hearthstone.webp"
+ },
+ "overwatch": {
+  "id": "overwatch",
+  "name": "Mercy: 守望先锋英雄与版本助手",
+  "artist": "Daniel Sogl",
+  "country": "cn",
+  "file": "overwatch.webp"
+ },
+ "valorant": {
+  "id": "valorant",
+  "name": "无畏契约：源能行动",
+  "artist": "Shenzhen Tencent Tianyou Technology Ltd",
+  "country": "cn",
+  "file": "valorant.webp"
+ },
+ "apex": {
+  "id": "apex",
+  "name": "Apex Daily",
+  "artist": "Aaron Treinish",
+  "country": "cn",
+  "file": "apex.webp"
+ },
+ "dota": {
+  "id": "dota",
+  "name": "Armory for DOTA 2",
+  "artist": "杨 张",
+  "country": "us",
+  "file": "dota.webp"
+ },
+ "rockstar": {
+  "id": "rockstar",
+  "name": "GTA: Chinatown Wars",
+  "artist": "Rockstar Games",
+  "country": "us",
+  "file": "rockstar.webp"
+ },
+ "hoyolab": {
+  "id": "hoyolab",
+  "name": "HoYoLAB",
+  "artist": "COGNOSPHERE PTE. LTD.",
+  "country": "us",
+  "file": "hoyolab.webp"
+ },
+ "xboxgamepass": {
+  "id": "xboxgamepass",
+  "name": "XBOX",
+  "artist": "Microsoft Corporation",
+  "country": "us",
+  "file": "xboxgamepass.webp"
+ },
+ "psapp": {
+  "id": "psapp",
+  "name": "PlayStation App",
+  "artist": "PlayStation Mobile Inc.",
+  "country": "us",
+  "file": "psapp.webp"
+ },
+ "nintendoapp": {
+  "id": "nintendoapp",
+  "name": "Nintendo Switch App",
+  "artist": "Nintendo Co., Ltd.",
+  "country": "us",
+  "file": "nintendoapp.webp"
+ },
+ "keep": {
+  "id": "keep",
+  "name": "Keep - AI 运动教练",
+  "artist": "Keep",
+  "country": "us",
+  "file": "keep.webp"
+ },
+ "codoon": {
+  "id": "codoon",
+  "name": "咕咚-跑步骑行健走训练马拉松赛事活动",
+  "artist": "Chengdu Ledong Information & Technology Co., Ltd.",
+  "country": "cn",
+  "file": "codoon.webp"
+ },
+ "yuedongquan": {
+  "id": "yuedongquan",
+  "name": "悦动圈",
+  "artist": "Hangzhou Jiazhao Xinghang Technology Co., Ltd",
+  "country": "cn",
+  "file": "yuedongquan.webp"
+ },
+ "applefitness": {
+  "id": "applefitness",
+  "name": "Apple Fitness",
+  "artist": "Apple",
+  "country": "us",
+  "file": "applefitness.webp"
+ },
+ "peloton": {
+  "id": "peloton",
+  "name": "Peloton Strength+",
+  "artist": "Peloton Interactive, Inc.",
+  "country": "us",
+  "file": "peloton.webp"
+ },
+ "nikeTraining": {
+  "id": "nikeTraining",
+  "name": "Nike Training Club",
+  "artist": "Nike, Inc",
+  "country": "us",
+  "file": "nikeTraining.webp"
+ },
+ "adidasrunning": {
+  "id": "adidasrunning",
+  "name": "adidas: Shop Shoes & Clothing",
+  "artist": "adidas",
+  "country": "us",
+  "file": "adidasrunning.webp"
+ },
+ "myfitnesspal": {
+  "id": "myfitnesspal",
+  "name": "MyFitnessPal: Calorie Counter",
+  "artist": "MyFitnessPal, Inc.",
+  "country": "us",
+  "file": "myfitnesspal.webp"
+ },
+ "loseit": {
+  "id": "loseit",
+  "name": "Lose It! Magazine",
+  "artist": "Magzter Inc.",
+  "country": "us",
+  "file": "loseit.webp"
+ },
+ "yazio": {
+  "id": "yazio",
+  "name": "Yazio (雅卓)：AI热量追踪工具",
+  "artist": "YAZIO",
+  "country": "cn",
+  "file": "yazio.webp"
+ },
+ "noom": {
+  "id": "noom",
+  "name": "NoomiClone",
+  "artist": "Matthew Jones",
+  "country": "us",
+  "file": "noom.webp"
+ },
+ "ww": {
+  "id": "ww",
+  "name": "WeightWatchers Program",
+  "artist": "WW International, Inc.",
+  "country": "us",
+  "file": "ww.webp"
+ },
+ "fitbod": {
+  "id": "fitbod",
+  "name": "Fitbod: Workout & Gym Planner",
+  "artist": "Fitbod Inc.",
+  "country": "us",
+  "file": "fitbod.webp"
+ },
+ "strong": {
+  "id": "strong",
+  "name": "STRONG Pilates",
+  "artist": "Strong Pilates Global Pty Ltd",
+  "country": "us",
+  "file": "strong.webp"
+ },
+ "hevy": {
+  "id": "hevy",
+  "name": "Hevy - 健身锻炼记录软件",
+  "artist": "Hevy Studios S.L.",
+  "country": "cn",
+  "file": "hevy.webp"
+ },
+ "whoop": {
+  "id": "whoop",
+  "name": "WHOOP",
+  "artist": "WHOOP",
+  "country": "us",
+  "file": "whoop.webp"
+ },
+ "oura": {
+  "id": "oura",
+  "name": "Oura",
+  "artist": "Oura Health Oy",
+  "country": "us",
+  "file": "oura.webp"
+ },
+ "garmin": {
+  "id": "garmin",
+  "name": "Garmin Golf",
+  "artist": "Garmin",
+  "country": "us",
+  "file": "garmin.webp"
+ },
+ "coros": {
+  "id": "coros",
+  "name": "COROS",
+  "artist": "COROS Wearables Inc.",
+  "country": "us",
+  "file": "coros.webp"
+ },
+ "huami": {
+  "id": "huami",
+  "name": "Zepp",
+  "artist": "Zepp Inc.",
+  "country": "us",
+  "file": "huami.webp"
+ },
+ "xiaomihealth": {
+  "id": "xiaomihealth",
+  "name": "小米运动健康",
+  "artist": "Beijing Xiaomi Co., Ltd",
+  "country": "cn",
+  "file": "xiaomihealth.webp"
+ },
+ "huaweihealth": {
+  "id": "huaweihealth",
+  "name": "华为运动健康",
+  "artist": "Huawei Software Technologies Co., Ltd.",
+  "country": "cn",
+  "file": "huaweihealth.webp"
+ },
+ "samsunghealth": {
+  "id": "samsunghealth",
+  "name": "Samsung Health",
+  "artist": "Samsung Electronics Co., Ltd.",
+  "country": "us",
+  "file": "samsunghealth.webp"
+ },
+ "sleepcycle": {
+  "id": "sleepcycle",
+  "name": "Sleep Cycle Bedtime Calculator",
+  "artist": "Kai Oelfke",
+  "country": "us",
+  "file": "sleepcycle.webp"
+ },
+ "pillow": {
+  "id": "pillow",
+  "name": "Pillow",
+  "artist": "Jonathan Renton",
+  "country": "us",
+  "file": "pillow.webp"
+ },
+ "autosleep": {
+  "id": "autosleep",
+  "name": "AutoSleep - 苹果手表睡眠监测，睡觉记录及智能闹钟",
+  "artist": "Tantsissa",
+  "country": "cn",
+  "file": "autosleep.webp"
+ },
+ "insightTimer": {
+  "id": "insightTimer",
+  "name": "Insight Timer: Meditate, Sleep",
+  "artist": "Insight Network Inc",
+  "country": "us",
+  "file": "insightTimer.webp"
+ },
+ "tenpercent": {
+  "id": "tenpercent",
+  "name": "Happier Meditation",
+  "artist": "Happier Meditation, Inc",
+  "country": "us",
+  "file": "tenpercent.webp"
+ },
+ "wakingup": {
+  "id": "wakingup",
+  "name": "Waking Up: Meditation & Wisdom",
+  "artist": "Waking Up Course, LLC",
+  "country": "us",
+  "file": "wakingup.webp"
+ },
+ "balance": {
+  "id": "balance",
+  "name": "Balance Grille App",
+  "artist": "Balance Pan-Asian Grille",
+  "country": "us",
+  "file": "balance.webp"
+ },
+ "flo": {
+  "id": "flo",
+  "name": "FLO AYAKKABI",
+  "artist": "FLO MAGAZACILIK VE PAZARLAMA ANONIM SIRKETI",
+  "country": "us",
+  "file": "flo.webp"
+ },
+ "clue": {
+  "id": "clue",
+  "name": "Clue",
+  "artist": "Marmalade Game Studio",
+  "country": "us",
+  "file": "clue.webp"
+ },
+ "meiyou": {
+  "id": "meiyou",
+  "name": "美柚 - 经期·备孕·怀孕·育儿&亲友版",
+  "artist": "Xiamen Meet You Co., Ltd.",
+  "country": "cn",
+  "file": "meiyou.webp"
+ },
+ "babytree": {
+  "id": "babytree",
+  "name": "宝宝树孕育-经期备孕怀孕妈妈育儿AI管家",
+  "artist": "宝宝树(北京)信息技术有限公司",
+  "country": "cn",
+  "file": "babytree.webp"
+ },
+ "dxy": {
+  "id": "dxy",
+  "name": "丁香医生 - 三甲医生在线问",
+  "artist": "杭州丁香健康管理有限公司",
+  "country": "cn",
+  "file": "dxy.webp"
+ },
+ "haodf": {
+  "id": "haodf",
+  "name": "好大夫在线",
+  "artist": "Beijing Xinyi Qiangguo Technology Co., Limited",
+  "country": "cn",
+  "file": "haodf.webp"
+ },
+ "jdhealth": {
+  "id": "jdhealth",
+  "name": "京东健康-看病买药 就上京东",
+  "artist": "JD",
+  "country": "cn",
+  "file": "jdhealth.webp"
+ },
+ "calorie": {
+  "id": "calorie",
+  "name": "薄荷健康-AI减肥健身轻断食体重管理平台",
+  "artist": "BOOHEE TECHNOLOGY",
+  "country": "cn",
+  "file": "calorie.webp"
+ },
+ "suning": {
+  "id": "suning",
+  "name": "苏宁易购",
+  "artist": "Suning Commerce Group Co.,Ltd.",
+  "country": "cn",
+  "file": "suning.webp"
+ },
+ "vipshop": {
+  "id": "vipshop",
+  "name": "唯品会",
+  "artist": "Guangzhou Vipshop E-Commerce Co.,Ltd.",
+  "country": "cn",
+  "file": "vipshop.webp"
+ },
+ "yanxuan": {
+  "id": "yanxuan",
+  "name": "网易严选 - 严选好物，用心生活",
+  "artist": "网易自营电商",
+  "country": "cn",
+  "file": "yanxuan.webp"
+ },
+ "xiaomiyoupin": {
+  "id": "xiaomiyoupin",
+  "name": "小米有品",
+  "artist": "Beijing Xiaomi Co., Ltd",
+  "country": "cn",
+  "file": "xiaomiyoupin.webp"
+ },
+ "dewu": {
+  "id": "dewu",
+  "name": "得物 - 得到美好事物",
+  "artist": "Shanghai Dewu Information Group Co., Ltd.",
+  "country": "cn",
+  "file": "dewu.webp"
+ },
+ "xianyu": {
+  "id": "xianyu",
+  "name": "闲鱼 - 上闲鱼，赚一笔 !",
+  "artist": "浙江阿里巴巴闲鱼网络科技有限公司",
+  "country": "cn",
+  "file": "xianyu.webp"
+ },
+ "zhuanzhuan": {
+  "id": "zhuanzhuan",
+  "name": "转转-二手官方验",
+  "artist": "Zhuanzhuan Co.,Ltd.",
+  "country": "cn",
+  "file": "zhuanzhuan.webp"
+ },
+ "shein": {
+  "id": "shein",
+  "name": "SHEIN - Shopping Online",
+  "artist": "ROADGET BUSINESS PTE. LTD.",
+  "country": "us",
+  "file": "shein.webp"
+ },
+ "temu": {
+  "id": "temu",
+  "name": "Temu: Shop Like a Billionaire",
+  "artist": "Temu",
+  "country": "us",
+  "file": "temu.webp"
+ },
+ "aliexpress": {
+  "id": "aliexpress",
+  "name": "AliExpress Seller",
+  "artist": "Hangzhou Alibaba International Information Technology Co., Ltd.",
+  "country": "us",
+  "file": "aliexpress.webp"
+ },
+ "wish": {
+  "id": "wish",
+  "name": "Wish: Shop and Save",
+  "artist": "ContextLogic Inc.",
+  "country": "us",
+  "file": "wish.webp"
+ },
+ "walmart": {
+  "id": "walmart",
+  "name": "Walmart: Shopping & Savings",
+  "artist": "Walmart",
+  "country": "us",
+  "file": "walmart.webp"
+ },
+ "target": {
+  "id": "target",
+  "name": "Target: Shop. Style. Save.",
+  "artist": "Target",
+  "country": "us",
+  "file": "target.webp"
+ },
+ "costco": {
+  "id": "costco",
+  "name": "Costco",
+  "artist": "Costco Wholesale Corporation",
+  "country": "us",
+  "file": "costco.webp"
+ },
+ "samsclub": {
+  "id": "samsclub",
+  "name": "山姆会员商店",
+  "artist": "沃尔玛(中国)投资有限公司",
+  "country": "cn",
+  "file": "samsclub.webp"
+ },
+ "hema": {
+  "id": "hema",
+  "name": "盒马驾到",
+  "artist": "Shanghai Heli Network Technical Service Co., Ltd.",
+  "country": "cn",
+  "file": "hema.webp"
+ },
+ "dingdong": {
+  "id": "dingdong",
+  "name": "叮咚买菜——品质之爱",
+  "artist": "Shanghai 100 meters Network Technology Co., Ltd.",
+  "country": "cn",
+  "file": "dingdong.webp"
+ },
+ "pupumall": {
+  "id": "pupumall",
+  "name": "朴朴超市-30分钟快送",
+  "artist": "福州朴朴电子商务有限公司",
+  "country": "cn",
+  "file": "pupumall.webp"
+ },
+ "duodian": {
+  "id": "duodian",
+  "name": "多点来客",
+  "artist": "多点(深圳)数字科技有限公司",
+  "country": "cn",
+  "file": "duodian.webp"
+ },
+ "instacart": {
+  "id": "instacart",
+  "name": "Instacart: Groceries & Food",
+  "artist": "Maplebear Inc",
+  "country": "us",
+  "file": "instacart.webp"
+ },
+ "doordash": {
+  "id": "doordash",
+  "name": "DoorDash - Dasher",
+  "artist": "DoorDash, Inc.",
+  "country": "us",
+  "file": "doordash.webp"
+ },
+ "ubereats": {
+  "id": "ubereats",
+  "name": "Uber Eats: Food & Groceries",
+  "artist": "Uber Technologies, Inc.",
+  "country": "us",
+  "file": "ubereats.webp"
+ },
+ "grubhub": {
+  "id": "grubhub",
+  "name": "Grubhub for Drivers",
+  "artist": "GrubHub.com",
+  "country": "us",
+  "file": "grubhub.webp"
+ },
+ "deliveroo": {
+  "id": "deliveroo",
+  "name": "Deliveroo Rider",
+  "artist": "Deliveroo",
+  "country": "us",
+  "file": "deliveroo.webp"
+ },
+ "justeat": {
+  "id": "justeat",
+  "name": "Just Eat: Food and Shops",
+  "artist": "Just-Eat.com",
+  "country": "us",
+  "file": "justeat.webp"
+ },
+ "dianping": {
+  "id": "dianping",
+  "name": "大众点评 - 吃喝玩乐指南",
+  "artist": "Hanhai Information Technology (Shanghai) Co.Ltd",
+  "country": "cn",
+  "file": "dianping.webp"
+ },
+ "luckin": {
+  "id": "luckin",
+  "name": "瑞幸咖啡",
+  "artist": "Beijing Luckin Coffee Co., Ltd",
+  "country": "cn",
+  "file": "luckin.webp"
+ },
+ "starbucks": {
+  "id": "starbucks",
+  "name": "星巴克中国",
+  "artist": "Starbucks Coffee Company",
+  "country": "cn",
+  "file": "starbucks.webp"
+ },
+ "mcdonalds": {
+  "id": "mcdonalds",
+  "name": "麦当劳McDonald's - 到店取餐 麦咖啡 麦乐送",
+  "artist": "McDonald's (China) Co., Ltd.",
+  "country": "cn",
+  "file": "mcdonalds.webp"
+ },
+ "kfc": {
+  "id": "kfc",
+  "name": "肯德基KFC（官方版）",
+  "artist": "肯鼎行信息科技(上海)有限公司",
+  "country": "cn",
+  "file": "kfc.webp"
+ },
+ "burgerking": {
+  "id": "burgerking",
+  "name": "汉堡王中国",
+  "artist": "Burger King (China) Holding Co., Ltd.",
+  "country": "cn",
+  "file": "burgerking.webp"
+ },
+ "pizzahut": {
+  "id": "pizzahut",
+  "name": "必胜客-百胜出品",
+  "artist": "Bisa Information Technology (Shanghai) Co., Ltd",
+  "country": "cn",
+  "file": "pizzahut.webp"
+ },
+ "heytea": {
+  "id": "heytea",
+  "name": "喜茶GO",
+  "artist": "HEYTEA",
+  "country": "cn",
+  "file": "heytea.webp"
+ },
+ "mixue": {
+  "id": "mixue",
+  "name": "蜜雪冰城-高质平价",
+  "artist": "Zhengzhou Baodao Technology Co., Ltd.",
+  "country": "cn",
+  "file": "mixue.webp"
+ },
+ "chagee": {
+  "id": "chagee",
+  "name": "霸王茶姬",
+  "artist": "四川茶姬企业管理有限公司",
+  "country": "cn",
+  "file": "chagee.webp"
+ },
+ "ctrip": {
+  "id": "ctrip",
+  "name": "携程旅行-订酒店机票火车票",
+  "artist": "Shanghai Ctrip Commerce Co.,Ltd",
+  "country": "cn",
+  "file": "ctrip.webp"
+ },
+ "qunar": {
+  "id": "qunar",
+  "name": "去哪儿旅行-订酒店机票火车票",
+  "artist": "Beijing Qunar Information Technology Company Limit",
+  "country": "cn",
+  "file": "qunar.webp"
+ },
+ "fliggy": {
+  "id": "fliggy",
+  "name": "飞猪旅行-机票酒店火车票门票轻松预订",
+  "artist": "Hangzhou Taomei Aviation Service Co., Ltd.",
+  "country": "cn",
+  "file": "fliggy.webp"
+ },
+ "tongcheng": {
+  "id": "tongcheng",
+  "name": "同程旅行-订酒店机票火车票,低价打车",
+  "artist": "Tongcheng Network Technology Co., Ltd.",
+  "country": "cn",
+  "file": "tongcheng.webp"
+ },
+ "mafengwo": {
+  "id": "mafengwo",
+  "name": "马蜂窝-全球旅游攻略,旅行度假酒店预订",
+  "artist": "马蜂窝旅游网",
+  "country": "cn",
+  "file": "mafengwo.webp"
+ },
+ "12306": {
+  "id": "12306",
+  "name": "铁路12306",
+  "artist": "中国铁道科学研究院集团有限公司",
+  "country": "cn",
+  "file": "12306.webp"
+ },
+ "uuc": {
+  "id": "uuc",
+  "name": "航旅纵横-民航官方直销平台",
+  "artist": "China Travelsky Technology Limited",
+  "country": "cn",
+  "file": "uuc.webp"
+ },
+ "caissa": {
+  "id": "caissa",
+  "name": "翻译-凯撒旅行翻译软件&英语翻译,语音翻译",
+  "artist": "长权 黎",
+  "country": "cn",
+  "file": "caissa.webp"
+ },
+ "tuniu": {
+  "id": "tuniu",
+  "name": "途牛旅游 - 机票0搭售",
+  "artist": "途牛旅游网",
+  "country": "cn",
+  "file": "tuniu.webp"
+ },
+ "expedia": {
+  "id": "expedia",
+  "name": "Expedia: Hotels, Flights, Cars",
+  "artist": "Expedia, Inc.",
+  "country": "us",
+  "file": "expedia.webp"
+ },
+ "hotelscom": {
+  "id": "hotelscom",
+  "name": "Hotels.com: Book Hotel Deals",
+  "artist": "Hotels.com",
+  "country": "us",
+  "file": "hotelscom.webp"
+ },
+ "agoda": {
+  "id": "agoda",
+  "name": "Agoda: Cheap Flights & Hotels",
+  "artist": "Agoda.com",
+  "country": "us",
+  "file": "agoda.webp"
+ },
+ "tripcom": {
+  "id": "tripcom",
+  "name": "Trip.com: Book Flights, Hotels",
+  "artist": "Trip.com Travel Singapore Pte. Ltd.",
+  "country": "us",
+  "file": "tripcom.webp"
+ },
+ "skyscanner": {
+  "id": "skyscanner",
+  "name": "Skyscanner Flights & Travel",
+  "artist": "Skyscanner",
+  "country": "us",
+  "file": "skyscanner.webp"
+ },
+ "kayak": {
+  "id": "kayak",
+  "name": "KAYAK: Flights, Hotels & Cars",
+  "artist": "KAYAK",
+  "country": "us",
+  "file": "kayak.webp"
+ },
+ "hopper": {
+  "id": "hopper",
+  "name": "Hopper",
+  "artist": "Hop Service",
+  "country": "us",
+  "file": "hopper.webp"
+ },
+ "lyft": {
+  "id": "lyft",
+  "name": "Lyft",
+  "artist": "Lyft, Inc.",
+  "country": "us",
+  "file": "lyft.webp"
+ },
+ "grab": {
+  "id": "grab",
+  "name": "GrabMerchant",
+  "artist": "Grab.com",
+  "country": "us",
+  "file": "grab.webp"
+ },
+ "bolt": {
+  "id": "bolt",
+  "name": "Bolt Food",
+  "artist": "BOLT TECHNOLOGY OU",
+  "country": "us",
+  "file": "bolt.webp"
+ },
+ "caocao": {
+  "id": "caocao",
+  "name": "曹操出行-打车网约车专车顺风车平台",
+  "artist": "杭州优行科技有限公司",
+  "country": "cn",
+  "file": "caocao.webp"
+ },
+ "t3go": {
+  "id": "t3go",
+  "name": "T3出行",
+  "artist": "Nanjing Leading Technology Co., Ltd.",
+  "country": "cn",
+  "file": "t3go.webp"
+ },
+ "shouqi": {
+  "id": "shouqi",
+  "name": "首汽约车-打车租车包车商务车舒适安全出行",
+  "artist": "首约科技集团股份有限公司",
+  "country": "cn",
+  "file": "shouqi.webp"
+ },
+ "hellobike": {
+  "id": "hellobike",
+  "name": "哈啰-骑车顺风车打车租车",
+  "artist": "上海哈啰普惠科技有限公司",
+  "country": "cn",
+  "file": "hellobike.webp"
+ },
+ "meituanbike": {
+  "id": "meituanbike",
+  "name": "美团-问美团，都安排",
+  "artist": "美团",
+  "country": "cn",
+  "file": "meituanbike.webp"
+ },
+ "baidumap": {
+  "id": "baidumap",
+  "name": "百度地图-想出门，先问百度地图",
+  "artist": "Beijing Baidu Netcom Science & Technology Co.,Ltd",
+  "country": "cn",
+  "file": "baidumap.webp"
+ },
+ "tencentmap": {
+  "id": "tencentmap",
+  "name": "腾讯地图-AI路线规划,导航公交打车地铁出行",
+  "artist": "Tencent Mobile Games",
+  "country": "cn",
+  "file": "tencentmap.webp"
+ },
+ "googlemaps": {
+  "id": "googlemaps",
+  "name": "Google Maps",
+  "artist": "Google",
+  "country": "us",
+  "file": "googlemaps.webp"
+ },
+ "applemaps": {
+  "id": "applemaps",
+  "name": "Apple Maps",
+  "artist": "Apple",
+  "country": "us",
+  "file": "applemaps.webp"
+ },
+ "waze": {
+  "id": "waze",
+  "name": "Waze Navigation & Live Traffic",
+  "artist": "Waze Inc.",
+  "country": "us",
+  "file": "waze.webp"
+ },
+ "citymapper": {
+  "id": "citymapper",
+  "name": "Citymapper: All Live Transit",
+  "artist": "Citymapper Limited",
+  "country": "us",
+  "file": "citymapper.webp"
+ },
+ "moovit": {
+  "id": "moovit",
+  "name": "Moovit Express",
+  "artist": "DEVELOPMENT SPACE COMPANY FOR INFORMATION TECHNOLOGY",
+  "country": "us",
+  "file": "moovit.webp"
+ },
+ "trainline": {
+  "id": "trainline",
+  "name": "Trainline: Cheap Train Tickets",
+  "artist": "thetrainline",
+  "country": "us",
+  "file": "trainline.webp"
+ },
+ "omio": {
+  "id": "omio",
+  "name": "Omio: Book Train, Bus & Flight",
+  "artist": "Omio Corp.",
+  "country": "us",
+  "file": "omio.webp"
+ },
+ "airchina": {
+  "id": "airchina",
+  "name": "中国国航-凤凰知音会员的行程管家",
+  "artist": "Air China Limited",
+  "country": "cn",
+  "file": "airchina.webp"
+ },
+ "ceair": {
+  "id": "ceair",
+  "name": "东方航空-机票预订航班查询",
+  "artist": "China Eastern Airlines Co.,LTD.",
+  "country": "cn",
+  "file": "ceair.webp"
+ },
+ "csair": {
+  "id": "csair",
+  "name": "南方航空",
+  "artist": "China Southern Airlines Company Limited",
+  "country": "cn",
+  "file": "csair.webp"
+ },
+ "hainanair": {
+  "id": "hainanair",
+  "name": "海南航空",
+  "artist": "Hainan Airlines Holding Co., Ltd.",
+  "country": "cn",
+  "file": "hainanair.webp"
+ },
+ "united": {
+  "id": "united",
+  "name": "United Airlines",
+  "artist": "United Airlines",
+  "country": "us",
+  "file": "united.webp"
+ },
+ "delta": {
+  "id": "delta",
+  "name": "Fly Delta",
+  "artist": "Delta Air Lines, Inc.",
+  "country": "us",
+  "file": "delta.webp"
+ },
+ "americanairlines": {
+  "id": "americanairlines",
+  "name": "American Airlines",
+  "artist": "American Airlines",
+  "country": "us",
+  "file": "americanairlines.webp"
+ },
+ "lufthansa": {
+  "id": "lufthansa",
+  "name": "Lufthansa",
+  "artist": "Lufthansa Group Digital Hangar GmbH",
+  "country": "us",
+  "file": "lufthansa.webp"
+ },
+ "emirates": {
+  "id": "emirates",
+  "name": "Emirates",
+  "artist": "Emirates",
+  "country": "us",
+  "file": "emirates.webp"
+ },
+ "cathay": {
+  "id": "cathay",
+  "name": "国泰航空",
+  "artist": "Cathay Pacific Airways Limited",
+  "country": "cn",
+  "file": "cathay.webp"
+ },
+ "singaporeair": {
+  "id": "singaporeair",
+  "name": "Singapore Airlines",
+  "artist": "Singapore Airlines Limited",
+  "country": "us",
+  "file": "singaporeair.webp"
+ },
+ "ana": {
+  "id": "ana",
+  "name": "ANA",
+  "artist": "ANA (All Nippon Airways)",
+  "country": "us",
+  "file": "ana.webp"
+ },
+ "jal": {
+  "id": "jal",
+  "name": "JALカードアプリ",
+  "artist": "JAL CARD INC.",
+  "country": "us",
+  "file": "jal.webp"
+ },
+ "marriott": {
+  "id": "marriott",
+  "name": "Marriott Bonvoy: Book Hotels",
+  "artist": "Marriott International",
+  "country": "us",
+  "file": "marriott.webp"
+ },
+ "hilton": {
+  "id": "hilton",
+  "name": "Hilton Honors: Book Hotels",
+  "artist": "Hilton Worldwide Holdings Inc.",
+  "country": "us",
+  "file": "hilton.webp"
+ },
+ "ihg": {
+  "id": "ihg",
+  "name": "IHG Hotel Development",
+  "artist": "InterContinental Hotels Group",
+  "country": "us",
+  "file": "ihg.webp"
+ },
+ "hyatt": {
+  "id": "hyatt",
+  "name": "World of Hyatt: Book Hotels",
+  "artist": "Hyatt",
+  "country": "us",
+  "file": "hyatt.webp"
+ },
+ "accor": {
+  "id": "accor",
+  "name": "AccorLive",
+  "artist": "ACCOR",
+  "country": "us",
+  "file": "accor.webp"
+ },
+ "huazhu": {
+  "id": "huazhu",
+  "name": "华住会",
+  "artist": "China Lodging Group Co., Ltd.",
+  "country": "cn",
+  "file": "huazhu.webp"
+ },
+ "jinjiang": {
+  "id": "jinjiang",
+  "name": "锦江荟-订酒店旅游美食平台",
+  "artist": "Shanghai Jin Jiang International E-Commerce Co., Ltd.",
+  "country": "cn",
+  "file": "jinjiang.webp"
+ },
+ "shoudujia": {
+  "id": "shoudujia",
+  "name": "首旅如家",
+  "artist": "如家酒店连锁",
+  "country": "cn",
+  "file": "shoudujia.webp"
+ },
+ "antfortune": {
+  "id": "antfortune",
+  "name": "蚂蚁财富-基金、股票",
+  "artist": "Ant Wealth (Shanghai) Technology Co., Ltd.",
+  "country": "cn",
+  "file": "antfortune.webp"
+ },
+ "tiantianfund": {
+  "id": "tiantianfund",
+  "name": "天天基金-基金投资理财",
+  "artist": "东方财富信息股份有限公司",
+  "country": "cn",
+  "file": "tiantianfund.webp"
+ },
+ "eastmoney": {
+  "id": "eastmoney",
+  "name": "东方财富-股票、炒股、理财",
+  "artist": "东方财富信息股份有限公司",
+  "country": "cn",
+  "file": "eastmoney.webp"
+ },
+ "tonghuashun": {
+  "id": "tonghuashun",
+  "name": "同花顺模拟炒股-轻松股票入门",
+  "artist": "浙江同花顺网络科技有限公司",
+  "country": "cn",
+  "file": "tonghuashun.webp"
+ },
+ "xueqiu": {
+  "id": "xueqiu",
+  "name": "雪球 - 基金股票私募交流交易平台",
+  "artist": "Snowball Finance Inc.",
+  "country": "cn",
+  "file": "xueqiu.webp"
+ },
+ "futubull": {
+  "id": "futubull",
+  "name": "富途牛牛 - 實時報價 股票資訊 投資社區 AI投資分析工具",
+  "artist": "Shenzhen Futu Network Technology Company Limited",
+  "country": "us",
+  "file": "futubull.webp"
+ },
+ "tigerbrokers": {
+  "id": "tigerbrokers",
+  "name": "环球老虎财经",
+  "artist": "Shanghai Mingying Information Technology Co.,Ltd",
+  "country": "cn",
+  "file": "tigerbrokers.webp"
+ },
+ "robinhood": {
+  "id": "robinhood",
+  "name": "Robinhood Banking",
+  "artist": "Robinhood Markets, Inc.",
+  "country": "us",
+  "file": "robinhood.webp"
+ },
+ "fidelity": {
+  "id": "fidelity",
+  "name": "Fidelity Investments",
+  "artist": "Fidelity Investments",
+  "country": "us",
+  "file": "fidelity.webp"
+ },
+ "schwab": {
+  "id": "schwab",
+  "name": "Schwab Mobile: Invest & Trade",
+  "artist": "The Charles Schwab Corporation",
+  "country": "us",
+  "file": "schwab.webp"
+ },
+ "vanguard": {
+  "id": "vanguard",
+  "name": "Vanguard: Save, Invest, Retire",
+  "artist": "The Vanguard Group, Inc.",
+  "country": "us",
+  "file": "vanguard.webp"
+ },
+ "etrade": {
+  "id": "etrade",
+  "name": "E*TRADE: Invest. Trade. Save.",
+  "artist": "E*TRADE Securities",
+  "country": "us",
+  "file": "etrade.webp"
+ },
+ "webull": {
+  "id": "webull",
+  "name": "Webull: Investing & Trading",
+  "artist": "Webull Technologies Pte. Ltd.",
+  "country": "us",
+  "file": "webull.webp"
+ },
+ "coinbase": {
+  "id": "coinbase",
+  "name": "Coinbase: Buy Crypto & Stocks",
+  "artist": "Coinbase, Inc.",
+  "country": "us",
+  "file": "coinbase.webp"
+ },
+ "binance": {
+  "id": "binance",
+  "name": "Binance.US: Crypto Exchange",
+  "artist": "BAM Trading Services, Inc.",
+  "country": "us",
+  "file": "binance.webp"
+ },
+ "kraken": {
+  "id": "kraken",
+  "name": "Kraken: Buy Crypto & Stocks",
+  "artist": "Kraken",
+  "country": "us",
+  "file": "kraken.webp"
+ },
+ "okx": {
+  "id": "okx",
+  "name": "OKX Money",
+  "artist": "OKX Inc.",
+  "country": "us",
+  "file": "okx.webp"
+ },
+ "metamask": {
+  "id": "metamask",
+  "name": "MetaMask: Trade Crypto",
+  "artist": "MetaMask",
+  "country": "us",
+  "file": "metamask.webp"
+ },
+ "trustwallet": {
+  "id": "trustwallet",
+  "name": "Trust: Crypto & Bitcoin Wallet",
+  "artist": "DApps Platform Software Services Ltd.",
+  "country": "us",
+  "file": "trustwallet.webp"
+ },
+ "revolut": {
+  "id": "revolut",
+  "name": "Revolut — Teen Finance",
+  "artist": "Revolut Ltd",
+  "country": "us",
+  "file": "revolut.webp"
+ },
+ "wise": {
+  "id": "wise",
+  "name": "Wise: Global Money Transfer",
+  "artist": "Wise Payments Ltd",
+  "country": "us",
+  "file": "wise.webp"
+ },
+ "n26": {
+  "id": "n26",
+  "name": "N26 — Love your bank",
+  "artist": "N26 SE",
+  "country": "us",
+  "file": "n26.webp"
+ },
+ "monzo": {
+  "id": "monzo",
+  "name": "Monzo Bank - Mobile Banking",
+  "artist": "Monzo Bank Limited",
+  "country": "us",
+  "file": "monzo.webp"
+ },
+ "starling": {
+  "id": "starling",
+  "name": "Starling - Mobile Banking.",
+  "artist": "STARLING BANK LIMITED",
+  "country": "us",
+  "file": "starling.webp"
+ },
+ "venmo": {
+  "id": "venmo",
+  "name": "Venmo",
+  "artist": "Venmo",
+  "country": "us",
+  "file": "venmo.webp"
+ },
+ "cashapp": {
+  "id": "cashapp",
+  "name": "Cash App",
+  "artist": "Block, Inc.",
+  "country": "us",
+  "file": "cashapp.webp"
+ },
+ "ticktick": {
+  "id": "ticktick",
+  "name": "滴答清单: 任务打卡日历番茄钟和时间管理提醒事项",
+  "artist": "Appest Limited",
+  "country": "cn",
+  "file": "ticktick.webp"
+ },
+ "fantastical": {
+  "id": "fantastical",
+  "name": "Fantastical Calendar",
+  "artist": "Flexibits Inc.",
+  "country": "us",
+  "file": "fantastical.webp"
+ }
+}

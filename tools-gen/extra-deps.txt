@@ -1,0 +1,15 @@
+androidx.collection:collection-ktx:1.4.0
+androidx.compose.material:material-icons-core-android:1.7.0
+androidx.compose.material:material-icons-core:1.7.0
+androidx.compose.runtime:runtime-saveable-android:1.7.0
+androidx.compose.runtime:runtime-saveable:1.7.0
+androidx.compose.ui:ui-geometry:1.7.0
+androidx.compose.ui:ui-graphics:1.7.0
+androidx.compose.ui:ui-text:1.7.0
+androidx.compose.ui:ui-unit:1.7.0
+androidx.compose.ui:ui-util:1.7.0
+org.bouncycastle:bcutil-jdk18on:1.77
+org.jetbrains.kotlin:kotlin-build-tools-impl:2.0.20
+org.jetbrains.kotlin:kotlin-reflect:1.9.22
+org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.20
+org.jetbrains.kotlin:kotlin-stdlib:1.9.22
