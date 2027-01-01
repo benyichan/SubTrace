@@ -19,6 +19,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -156,15 +158,22 @@ object Poster {
             val icon = renderIconBitmap(context, row.sub.iconId, row.sub.name, row.sub.iconCustomPath, 96)
             canvas.drawBitmap(icon, null, RectF(pad + 32f, ry + 36f, pad + 32f + 96f, ry + 36f + 96f), null)
             val textX = pad + 32f + 96f + 36f
-            canvas.drawText(clipText(row.sub.name, 12), textX, ry + 66f, text(46f, ink, true))
+            val amountPaint = textRight(52f, accent, true)
+            val amountText = if (row.spent > 0.0) fmtMoney(row.spent) else "—"
+            val amountW = amountPaint.measureText(amountText)
+            // 副行可用宽度 = 行卡右缘 - 金额宽 - 间距；按像素截断而非字符数，保证「已订 X 天」显示完整
+            val subLineMaxW = W - pad - 40f - amountW - 28f - textX
+            val namePaint = text(46f, ink, true)
+            val subPaint = text(34f, sub, false)
             canvas.drawText(
-                clipText("${row.sub.category} · ${fmtDateShort(row.firstStart)}起 · 已订 ${row.subscribedDays} 天", 18),
-                textX, ry + 122f, text(34f, sub, false)
+                clipToWidth(row.sub.name, namePaint, subLineMaxW),
+                textX, ry + 66f, namePaint
             )
             canvas.drawText(
-                if (row.spent > 0.0) fmtMoney(row.spent) else "—",
-                W - pad - 40f, ry + 96f, textRight(52f, accent, true)
+                clipToWidth("${row.sub.category} · ${fmtDateShort(row.firstStart)}起 · 已订 ${row.subscribedDays} 天", subPaint, subLineMaxW),
+                textX, ry + 122f, subPaint
             )
+            canvas.drawText(amountText, W - pad - 40f, ry + 96f, amountPaint)
         }
         y += listH
 
@@ -222,6 +231,16 @@ object Poster {
 
     private fun clipText(s: String, max: Int): String =
         if (s.length <= max) s else s.take(max - 1) + "…"
+
+    /** 按像素宽度截断：超宽时逐字删尾加省略号（中文等宽场景下近似）。 */
+    private fun clipToWidth(s: String, paint: Paint, maxW: Float): String {
+        if (paint.measureText(s) <= maxW) return s
+        var t = s
+        while (t.isNotEmpty() && paint.measureText("$t…") > maxW) {
+            t = t.dropLast(1)
+        }
+        return "$t…"
+    }
 
     /** 保存到系统相册（Pictures/SubTrace），返回可读提示。 */
     fun saveToGallery(context: Context, bitmap: Bitmap): String {
@@ -370,15 +389,21 @@ fun PosterDialog(subs: List<com.benyi.subtrace.data.Subscription>, today: LocalD
                 }
             }
             Spacer(Modifier.height(10.dp))
-            Image(
-                bitmap = bitmap.asImageBitmap(),
-                contentDescription = "订阅海报预览",
-                contentScale = ContentScale.FillWidth,
-                modifier = Modifier
+            // 预览可上下滚动，看完整海报
+            Column(
+                Modifier
                     .weight(1f)
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(16.dp))
-            )
+                    .verticalScroll(rememberScrollState())
+            ) {
+                Image(
+                    bitmap = bitmap.asImageBitmap(),
+                    contentDescription = "订阅海报预览",
+                    contentScale = ContentScale.FillWidth,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(
