@@ -16,6 +16,7 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -139,7 +140,8 @@ object Brand {
 /** 全局卡片圆角：白色悬浮大圆角卡片。 */
 val CardShape = RoundedCornerShape(26.dp)
 
-/** 画布背景：浅蓝紫渐变 + 顶部柔光斑（参考图的天空感）；深色为深藏蓝夜空。 */
+/** 画布背景：浅蓝紫渐变 + 顶部柔光斑（参考图的天空感）；深色为深藏蓝夜空。
+ *  单节点 drawBehind 一次画完（渐变 + 光斑），避免多层全屏 Box 叠加的 overdraw。 */
 @Composable
 fun CanvasBackground(content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
@@ -148,38 +150,28 @@ fun CanvasBackground(content: @Composable () -> Unit) {
     } else {
         listOf(Brand.canvasTopLight, Brand.canvasMidLight, Brand.canvasBottomLight)
     }
+    val glow1 = Brush.radialGradient(
+        colors = listOf(Color(0xFFFBFDFF), Color.Transparent),
+        center = Offset(120f, 80f),
+        radius = 900f
+    )
+    val glow2 = Brush.radialGradient(
+        colors = listOf(Color(0xFFC9E2F6).copy(alpha = 0.75f), Color.Transparent),
+        center = Offset(1000f, 1900f),
+        radius = 950f
+    )
     Box(
         Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(vertical))
-    ) {
-        if (!dark) {
-            // 左上柔光斑 + 右下冷光斑，制造参考图的通透感
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.radialGradient(
-                            colors = listOf(Color(0xFFFBFDFF), Color.Transparent),
-                            center = Offset(120f, 80f),
-                            radius = 900f
-                        )
-                    )
-            )
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.radialGradient(
-                            colors = listOf(Color(0xFFC9E2F6).copy(alpha = 0.75f), Color.Transparent),
-                            center = Offset(1000f, 1900f),
-                            radius = 950f
-                        )
-                    )
-            )
-        }
-        content()
-    }
+            .drawBehind {
+                drawRect(brush = Brush.verticalGradient(vertical))
+                if (!dark) {
+                    // 左上柔光斑 + 右下冷光斑，制造参考图的通透感
+                    drawRect(brush = glow1)
+                    drawRect(brush = glow2)
+                }
+            }
+    ) { content() }
 }
 
 /** 悬浮卡片配色：固定品牌卡色（浅色纯白 / 深色深蓝），配 6dp 柔和阴影。 */

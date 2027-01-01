@@ -79,7 +79,9 @@ object Poster {
         rows: List<PosterRow>,
         totals: PosterTotals,
         rangeLabel: String,
-        today: LocalDate
+        today: LocalDate,
+        /** 输出宽度（px）：按设备屏宽生成，查看/分享时与手机完全等宽无黑边。 */
+        targetWidthPx: Int = W
     ): Bitmap {
         val pad = 64f
         val gap = 24f
@@ -200,7 +202,13 @@ object Poster {
             "生成于 ${fmtDateShort(today)} · SubTrace · 看清每一笔订阅",
             pad, fy + 16f, text(34f, sub, false)
         )
-        return bitmap
+        // 等比缩放到设备屏宽：与手机完全适配，预览/查看无黑边
+        return if (targetWidthPx > 0 && targetWidthPx != W) {
+            val outH = (H.toLong() * targetWidthPx / W).toInt().coerceAtLeast(1)
+            Bitmap.createScaledBitmap(bitmap, targetWidthPx, outH, true)
+        } else {
+            bitmap
+        }
     }
 
     private fun text(size: Float, color: Int, bold: Boolean): Paint =
@@ -309,8 +317,12 @@ fun PosterDialog(subs: List<com.benyi.subtrace.data.Subscription>, today: LocalD
     }
     val rows = remember(subs, from, to, today) { PosterData.rangeRows(subs, from, to, today) }
     val totals = remember(rows, from, to) { PosterData.totals(rows, from, to) }
-    val bitmap = remember(rows, totals, label, today) {
-        Poster.build(context, rows, totals, label, today)
+    // 按设备屏宽生成：分享/保存的图与手机等宽，无黑边
+    val screenWidthPx = with(androidx.compose.ui.platform.LocalDensity.current) {
+        androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp.toPx()
+    }.toInt().coerceIn(720, 1440)
+    val bitmap = remember(rows, totals, label, today, screenWidthPx) {
+        Poster.build(context, rows, totals, label, today, screenWidthPx)
     }
 
     Dialog(

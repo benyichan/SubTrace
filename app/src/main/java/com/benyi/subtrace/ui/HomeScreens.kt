@@ -109,14 +109,11 @@ fun AnimatedMoney(
     color: Color = MaterialTheme.colorScheme.onSurface,
     daily: Boolean = false
 ) {
+    // 初始值直达目标：滚动列表时新卡不再跑「从 0 到目标」的空动画调度
     val animatable = remember { Animatable(value.toFloat()) }
-    var initialized by remember { mutableStateOf(false) }
     LaunchedEffect(value) {
         val target = value.toFloat()
-        if (!initialized) {
-            animatable.snapTo(target)
-            initialized = true
-        } else if (animatable.value != target) {
+        if (animatable.value != target) {
             animatable.animateTo(
                 target,
                 spring(

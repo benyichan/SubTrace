@@ -90,20 +90,20 @@ fun loadFileBitmap(path: String): Bitmap? =
 
 private fun dominantColorInt(bitmap: Bitmap): Int? {
     val small = Bitmap.createScaledBitmap(bitmap, 24, 24, true)
+    // 批量取像素：逐 getPixel 每次都是 JNI 调用，是列表首滚卡顿的主因之一
+    val pixels = IntArray(24 * 24)
+    small.getPixels(pixels, 0, 24, 0, 0, 24, 24)
     var rSum = 0.0; var gSum = 0.0; var bSum = 0.0; var wSum = 0.0
     val hsv = FloatArray(3)
-    for (y in 0 until 24) {
-        for (x in 0 until 24) {
-            val px = small.getPixel(x, y)
-            if (android.graphics.Color.alpha(px) < 200) continue
-            android.graphics.Color.colorToHSV(px, hsv)
-            if (hsv[1] < 0.22f || hsv[2] < 0.12f || hsv[2] > 0.98f) continue
-            val w = hsv[1].toDouble()
-            rSum += android.graphics.Color.red(px) * w
-            gSum += android.graphics.Color.green(px) * w
-            bSum += android.graphics.Color.blue(px) * w
-            wSum += w
-        }
+    for (px in pixels) {
+        if (android.graphics.Color.alpha(px) < 200) continue
+        android.graphics.Color.colorToHSV(px, hsv)
+        if (hsv[1] < 0.22f || hsv[2] < 0.12f || hsv[2] > 0.98f) continue
+        val w = hsv[1].toDouble()
+        rSum += android.graphics.Color.red(px) * w
+        gSum += android.graphics.Color.green(px) * w
+        bSum += android.graphics.Color.blue(px) * w
+        wSum += w
     }
     if (wSum <= 0.0) return null
     return android.graphics.Color.rgb(

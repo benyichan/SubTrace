@@ -12,8 +12,8 @@ android {
         applicationId = "com.benyi.subtrace"
         minSdk = 26
         targetSdk = 34
-        versionCode = 11
-        versionName = "2.5.2"
+        versionCode = 12
+        versionName = "2.5.3"
     }
 
     // 稳定签名：debug 与 release 共用工程内固定密钥库，

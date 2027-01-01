@@ -51,6 +51,10 @@ fun MonthlyBarChart(
     val maxTotal = (buckets.maxOf { it.total }).takeIf { it > 0.0 } ?: 1.0
     val onSurfaceVariant = brandSub()
     val primary = Brand.accent
+    // 复用同一个 Paint：避免每帧 draw 都新建 android.graphics.Paint
+    val labelPaint = remember {
+        android.graphics.Paint().apply { textSize = 22f; isAntiAlias = true }
+    }
 
     Column(modifier = modifier.fillMaxWidth()) {
         // 选中月明细
@@ -87,10 +91,6 @@ fun MonthlyBarChart(
             val labelH = 26.dp.toPx()
             val plotBottom = size.height - labelH
             val trackColor = onSurfaceVariant.copy(alpha = 0.18f)
-            val labelPaint = android.graphics.Paint().apply {
-                textSize = 22f
-                isAntiAlias = true
-            }
 
             for ((i, bucket) in buckets.withIndex()) {
                 val x0 = slot * i + (slot - barW) / 2
@@ -361,6 +361,11 @@ fun FutureBarChart(
     val maxTotal = (buckets.maxOf { it.total }).takeIf { it > 0.0 } ?: 1.0
     val onSurfaceVariant = brandSub()
     val primary = Brand.accent
+    val labelPaint = remember {
+        android.graphics.Paint().apply {
+            textSize = 22f; isAntiAlias = true; textAlign = android.graphics.Paint.Align.CENTER
+        }
+    }
 
     Column(modifier = modifier.fillMaxWidth()) {
         val b = buckets[selected]
@@ -387,11 +392,6 @@ fun FutureBarChart(
             val barW = slot * 0.42f
             val labelH = 26.dp.toPx()
             val plotBottom = size.height - labelH
-            val labelPaint = android.graphics.Paint().apply {
-                textSize = 22f
-                isAntiAlias = true
-                textAlign = android.graphics.Paint.Align.CENTER
-            }
             for ((i, bucket) in buckets.withIndex()) {
                 val cx = slot * i + slot / 2
                 val bottom = plotBottom
