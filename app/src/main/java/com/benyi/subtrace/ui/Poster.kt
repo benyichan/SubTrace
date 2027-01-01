@@ -61,6 +61,7 @@ import com.benyi.subtrace.domain.PosterData
 import com.benyi.subtrace.domain.PosterRow
 import com.benyi.subtrace.domain.PosterTotals
 import com.benyi.subtrace.icons.renderIconBitmap
+import com.benyi.subtrace.icons.roundedCorners
 import java.io.File
 import java.time.Instant
 import java.time.LocalDate
@@ -156,8 +157,10 @@ object Poster {
         shown.forEachIndexed { i, row ->
             val ry = y + i * (rowH + gap)
             drawWhiteCard(canvas, pad, ry, W - pad * 2, rowH)
-            // 图标
-            val icon = renderIconBitmap(context, row.sub.iconId, row.sub.name, row.sub.iconCustomPath, 96)
+            // 图标（圆角，与 App 内显示形态一致）
+            val icon = roundedCorners(
+                renderIconBitmap(context, row.sub.iconId, row.sub.name, row.sub.iconCustomPath, 96)
+            )
             canvas.drawBitmap(icon, null, RectF(pad + 32f, ry + 36f, pad + 32f + 96f, ry + 36f + 96f), null)
             val textX = pad + 32f + 96f + 36f
             val amountPaint = textRight(52f, accent, true)

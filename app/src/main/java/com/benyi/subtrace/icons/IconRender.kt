@@ -3,9 +3,11 @@ package com.benyi.subtrace.icons
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.BitmapShader
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import android.graphics.Shader
 import androidx.compose.foundation.Canvas as ComposeCanvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -341,4 +343,16 @@ private fun centerCropScale(src: Bitmap, sizePx: Int): Bitmap {
         src, (src.width - side) / 2, (src.height - side) / 2, side, side
     )
     return Bitmap.createScaledBitmap(cropped, sizePx, sizePx, true)
+}
+
+/** 位图圆角裁切（App 内图标显示为圆角，海报等手绘场景需要同样形态）。 */
+fun roundedCorners(src: Bitmap, radiusRatio: Float = 0.28f): Bitmap {
+    val out = Bitmap.createBitmap(src.width, src.height, Bitmap.Config.ARGB_8888)
+    val c = Canvas(out)
+    val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        shader = BitmapShader(src, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+    }
+    val r = src.width * radiusRatio
+    c.drawRoundRect(RectF(0f, 0f, src.width.toFloat(), src.height.toFloat()), r, r, paint)
+    return out
 }
