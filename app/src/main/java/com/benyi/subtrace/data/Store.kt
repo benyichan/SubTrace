@@ -16,6 +16,11 @@ object Store {
     private const val BACKUP_NAME = "subscriptions.bak.json"
     private const val TMP_NAME = "subscriptions.tmp.json"
 
+    /** 数据 schema 版本：0 = v2.4 及更早（无该字段）；1 = v2.5 起（+autoRenew/可空金额）。 */
+    private const val SCHEMA_VERSION_KEY = "schemaVersion"
+    private const val CURRENT_SCHEMA_VERSION = 1
+    private const val MIGRATION_SNAPSHOT = "subscriptions.pre-v2.5.json"
+
     /** 最近一次 load 是否走了恢复通道（主文件损坏）。UI 层读一次后应提示用户。 */
     var dataRecoveryNeeded = false
         private set
@@ -27,7 +32,10 @@ object Store {
             save(context, samples)
             return samples
         }
-        parseFile(file)?.let { return it }
+        parseFile(file)?.let { parsed ->
+            upgradeSnapshotIfNeeded(context, file)
+            return parsed
+        }
 
         // 主文件损坏：先试备份；备份可用则原子回写为新的主文件
         dataRecoveryNeeded = true
@@ -54,6 +62,22 @@ object Store {
         atomicWrite(context, subs)
     }
 
+    /**
+     * 旧版本数据升级快照：首次以新版本读到旧 schema（无 schemaVersion 字段）时，
+     * 把升级前的原始文件原样复制一份留存。只读 + 复制，绝不改动主文件；
+     * 主文件在下一次用户操作保存时才自然带上新 schema 标记。
+     */
+    private fun upgradeSnapshotIfNeeded(context: Context, file: File) {
+        runCatching {
+            val version = JSONObject(file.readText()).optInt(SCHEMA_VERSION_KEY, 0)
+            if (version >= CURRENT_SCHEMA_VERSION) return
+            val snapshot = File(context.filesDir, MIGRATION_SNAPSHOT)
+            if (!snapshot.exists()) {
+                file.copyTo(snapshot, overwrite = false)
+            }
+        }
+    }
+
     /** 全量导出 JSON（与落盘格式一致，供「导出备份」使用）。 */
     fun exportJson(subs: List<Subscription>): String =
         JSONObject().put("subscriptions", subsToJson(subs)).toString()
@@ -72,7 +96,10 @@ object Store {
     }
 
     private fun atomicWrite(context: Context, subs: List<Subscription>) {
-        val content = JSONObject().put("subscriptions", subsToJson(subs)).toString()
+        val content = JSONObject()
+            .put("schemaVersion", CURRENT_SCHEMA_VERSION)
+            .put("subscriptions", subsToJson(subs))
+            .toString()
         val dir = context.filesDir
         val tmp = File(dir, TMP_NAME)
         val dest = File(dir, FILE_NAME)
@@ -102,6 +129,7 @@ object Store {
                     .put("customDays", p.customDays ?: JSONObject.NULL)
                     .put("note", p.note)
                     .put("isTrial", p.isTrial)
+                    .put("autoRenew", p.autoRenew)
             )
         }
         return JSONObject()
@@ -129,7 +157,8 @@ object Store {
                     .getOrDefault(LocalDate.now()),
                 customDays = if (p.isNull("customDays")) null else p.optInt("customDays"),
                 note = p.optString("note"),
-                isTrial = p.optBoolean("isTrial", false)
+                isTrial = p.optBoolean("isTrial", false),
+                autoRenew = p.optBoolean("autoRenew", false)
             )
         }
         return Subscription(

@@ -27,7 +27,9 @@ data class SubPeriod(
     val customDays: Int? = null,
     val note: String = "",
     /** 试用期：到期即试用结束，提醒按固定 3/1/0 天密集排布。 */
-    val isTrial: Boolean = false
+    val isTrial: Boolean = false,
+    /** 已开启自动续费：保证到期前 1 天提醒「续费或取消自动续费」。 */
+    val autoRenew: Boolean = false
 ) {
     val isPermanent: Boolean get() = type == PeriodType.LIFETIME || type == PeriodType.ONE_TIME
 

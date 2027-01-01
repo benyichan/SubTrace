@@ -110,6 +110,7 @@ fun SubscriptionApp() {
     val pagerState = rememberPagerState(initialPage = 0) { 3 }
     val scope = rememberCoroutineScope()
     var searchQuery by remember { mutableStateOf("") }
+    var searchOpen by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
     var recoveryDismissed by remember { mutableStateOf(false) }
 
@@ -193,6 +194,33 @@ fun SubscriptionApp() {
                     },
                     actions = {
                         if (screen is Screen.Home) {
+                            if (pagerState.currentPage == 0) {
+                                Box(
+                                    Modifier
+                                        .padding(end = 10.dp)
+                                        .size(38.dp)
+                                        .clip(CircleShape)
+                                        .background(if (isSystemInDarkTheme()) Brand.cardDark else Brand.cardLight)
+                                        .clickable { searchOpen = !searchOpen },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    AppGlyphIcon(
+                                        AppGlyph.SEARCH,
+                                        iconSize = 18.dp,
+                                        color = if (searchQuery.isNotBlank()) Brand.accent else brandSub()
+                                    )
+                                    if (searchQuery.isNotBlank() && !searchOpen) {
+                                        Box(
+                                            Modifier
+                                                .align(Alignment.TopEnd)
+                                                .padding(6.dp)
+                                                .size(8.dp)
+                                                .clip(CircleShape)
+                                                .background(Brand.accent)
+                                        )
+                                    }
+                                }
+                            }
                             Box(
                                 Modifier
                                     .padding(end = 14.dp)
@@ -308,6 +336,8 @@ fun SubscriptionApp() {
                                                 today = today,
                                                 query = searchQuery,
                                                 onQueryChange = { searchQuery = it },
+                                                searchOpen = searchOpen,
+                                                onSearchOpenChange = { searchOpen = it },
                                                 sharedScope = this@SharedTransitionLayout,
                                                 visibilityScope = visibilityScope
                                             ) {

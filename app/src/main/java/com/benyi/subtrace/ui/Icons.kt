@@ -20,7 +20,8 @@ import androidx.compose.ui.unit.dp
  * 所有字形在 0~1 归一化坐标里画，几何重心即视觉重心，避免手调错位。
  */
 enum class AppGlyph {
-    LIST, CALENDAR, CHART, SLIDERS, CHEVRON_LEFT, CHEVRON_RIGHT, DOWNLOAD, UPLOAD
+    LIST, CALENDAR, CHART, SLIDERS, CHEVRON_LEFT, CHEVRON_RIGHT, DOWNLOAD, UPLOAD,
+    SEARCH, ARROW_UP, ARROW_DOWN, SHARE
 }
 
 @Composable
@@ -145,6 +146,49 @@ fun AppGlyphIcon(
                 drawLine(c, Offset(cx - w * 0.18f, h * 0.32f), Offset(cx, h * 0.16f), strokeWidth = stroke, cap = StrokeCap.Round)
                 drawLine(c, Offset(cx + w * 0.18f, h * 0.32f), Offset(cx, h * 0.16f), strokeWidth = stroke, cap = StrokeCap.Round)
                 drawLine(c, Offset(w * 0.16f, h * 0.82f), Offset(w * 0.84f, h * 0.82f), strokeWidth = stroke, cap = StrokeCap.Round)
+            }
+
+            AppGlyph.SEARCH -> {
+                // 放大镜：圆 + 手柄，包围盒上下对称
+                drawCircle(
+                    c,
+                    radius = w * 0.30f,
+                    center = Offset(w * 0.42f, h * 0.42f),
+                    style = Stroke(stroke, cap = StrokeCap.Round)
+                )
+                drawLine(
+                    c,
+                    Offset(w * 0.64f, h * 0.64f),
+                    Offset(w * 0.88f, h * 0.88f),
+                    strokeWidth = stroke, cap = StrokeCap.Round
+                )
+            }
+
+            AppGlyph.ARROW_UP -> {
+                val cx = w * 0.5f
+                drawLine(c, Offset(cx, h * 0.80f), Offset(cx, h * 0.20f), strokeWidth = stroke, cap = StrokeCap.Round)
+                drawLine(c, Offset(cx - w * 0.20f, h * 0.38f), Offset(cx, h * 0.20f), strokeWidth = stroke, cap = StrokeCap.Round)
+                drawLine(c, Offset(cx + w * 0.20f, h * 0.38f), Offset(cx, h * 0.20f), strokeWidth = stroke, cap = StrokeCap.Round)
+            }
+
+            AppGlyph.ARROW_DOWN -> {
+                val cx = w * 0.5f
+                drawLine(c, Offset(cx, h * 0.20f), Offset(cx, h * 0.80f), strokeWidth = stroke, cap = StrokeCap.Round)
+                drawLine(c, Offset(cx - w * 0.20f, h * 0.62f), Offset(cx, h * 0.80f), strokeWidth = stroke, cap = StrokeCap.Round)
+                drawLine(c, Offset(cx + w * 0.20f, h * 0.62f), Offset(cx, h * 0.80f), strokeWidth = stroke, cap = StrokeCap.Round)
+            }
+
+            AppGlyph.SHARE -> {
+                // 三节点分享图：两圆一圆 + 连线
+                val r = w * 0.10f
+                val n1 = Offset(w * 0.22f, h * 0.5f)
+                val n2 = Offset(w * 0.78f, h * 0.22f)
+                val n3 = Offset(w * 0.78f, h * 0.78f)
+                drawLine(c, n1, n2, strokeWidth = stroke, cap = StrokeCap.Round)
+                drawLine(c, n1, n3, strokeWidth = stroke, cap = StrokeCap.Round)
+                drawCircle(c, radius = r, center = n1, style = Stroke(stroke, cap = StrokeCap.Round))
+                drawCircle(c, radius = r, center = n2, style = Stroke(stroke, cap = StrokeCap.Round))
+                drawCircle(c, radius = r, center = n3, style = Stroke(stroke, cap = StrokeCap.Round))
             }
         }
     }

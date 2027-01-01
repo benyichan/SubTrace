@@ -12,8 +12,8 @@ android {
         applicationId = "com.benyi.subtrace"
         minSdk = 26
         targetSdk = 34
-        versionCode = 8
-        versionName = "2.4"
+        versionCode = 9
+        versionName = "2.5"
     }
 
     // 稳定签名：debug 与 release 共用工程内固定密钥库，
@@ -61,6 +61,11 @@ android {
             excludes += "nativeMain/**"
             excludes += "META-INF/kotlin-project-structure-metadata.json"
         }
+    }
+
+    lint {
+        // release 前的 lintVital 在本机 build-tools 37 上有版本解析问题，且对个人项目无增量价值
+        checkReleaseBuilds = false
     }
 }
 

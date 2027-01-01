@@ -59,6 +59,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -94,6 +96,7 @@ import com.benyi.subtrace.icons.iconDominantColor
 import kotlin.math.PI
 import kotlin.math.sin
 import java.time.LocalDate
+import java.time.YearMonth
 
 /**
  * 数字滚动计数：首帧直达目标值，只有值真实变化时才平滑过渡。
@@ -241,12 +244,13 @@ private fun SearchIcon(modifier: Modifier = Modifier, color: Color) {
     }
 }
 
-/** 首页醒目搜索框：聚焦时描边点亮+轻微放大，清空按钮弹簧进出。 */
+/** 首页搜索框（overlay 展开）：聚焦时描边点亮+轻微放大，清空按钮弹簧进出；可自动聚焦弹键盘。 */
 @Composable
 fun SubscriptionSearchBar(
     query: String,
     onQueryChange: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    autoFocus: Boolean = false
 ) {
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
@@ -290,9 +294,17 @@ fun SubscriptionSearchBar(
                 alignment = LineHeightStyle.Alignment.Center,
                 trim = LineHeightStyle.Trim.Both
             ),
-            platformStyle = PlatformTextStyle(includeFontPadding = false)
-        )
-        Row(
+        platformStyle = PlatformTextStyle(includeFontPadding = false)
+    )
+    val focusRequester = remember { FocusRequester() }
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    LaunchedEffect(autoFocus) {
+        if (autoFocus) {
+            focusRequester.requestFocus()
+            keyboard?.show()
+        }
+    }
+    Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .height(52.dp)
@@ -317,7 +329,9 @@ fun SubscriptionSearchBar(
                     ),
                     cursorBrush = SolidColor(Brand.accent),
                     interactionSource = interaction,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(if (autoFocus) Modifier.focusRequester(focusRequester) else Modifier)
                 )
             }
             AnimatedVisibility(
@@ -371,6 +385,8 @@ fun SubscriptionListScreen(
     today: LocalDate,
     query: String,
     onQueryChange: (String) -> Unit,
+    searchOpen: Boolean,
+    onSearchOpenChange: (Boolean) -> Unit,
     sharedScope: SharedTransitionScope,
     visibilityScope: AnimatedVisibilityScope,
     onOpen: (String) -> Unit
@@ -387,22 +403,24 @@ fun SubscriptionListScreen(
         }
         Calc.sorted(candidates, today)
     }
-    Column(Modifier.fillMaxSize()) {
-        SubscriptionSearchBar(
-            query = query,
-            onQueryChange = onQueryChange,
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp)
-        )
-        if (subs.isEmpty()) {
-            EmptyState()
-            return@Column
-        }
-        LazyColumn(
-            state = rememberLazyListState(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.fillMaxSize()
+    // 搜索 overlay 展开时拦截返回键：先收起搜索
+    androidx.activity.compose.BackHandler(enabled = searchOpen) { onSearchOpenChange(false) }
+    Box(Modifier.fillMaxSize()) {
+        androidx.compose.animation.AnimatedVisibility(
+            visible = !searchOpen,
+            exit = fadeOut(animationSpec = spring(stiffness = Spring.StiffnessMedium)),
+            enter = fadeIn(animationSpec = spring(stiffness = Spring.StiffnessMedium))
         ) {
+        Column(Modifier.fillMaxSize()) {
+            if (subs.isEmpty()) {
+                EmptyState()
+            } else {
+                LazyColumn(
+                    state = rememberLazyListState(),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 96.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.fillMaxSize()
+                ) {
             item(key = "overview") {
                 AnimatedVisibility(
                     visible = !searching,
@@ -414,26 +432,6 @@ fun SubscriptionListScreen(
                     ) + fadeOut()
                 ) {
                     OverviewCard(subs, today)
-                }
-                AnimatedVisibility(
-                    visible = searching,
-                    enter = expandVertically(
-                        animationSpec = spring(stiffness = Spring.StiffnessMediumLow)
-                    ) + fadeIn(),
-                    exit = shrinkVertically(
-                        animationSpec = spring(stiffness = Spring.StiffnessMediumLow)
-                    ) + fadeOut()
-                ) {
-                    Text(
-                        if (filtered.isEmpty()) {
-                            "没有找到「${query.trim()}」"
-                        } else {
-                            "找到 ${filtered.size} 个订阅"
-                        },
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(start = 4.dp, top = 2.dp, bottom = 2.dp)
-                    )
                 }
             }
             if (filtered.isEmpty() && searching) {
@@ -459,6 +457,68 @@ fun SubscriptionListScreen(
                         sharedScope = sharedScope,
                         visibilityScope = visibilityScope
                     ) { onOpen(sub.id) }
+                }
+            }
+        }
+            }
+        }
+        }
+
+        // 搜索模式页：顶部搜索框 + 实时过滤结果
+        androidx.compose.animation.AnimatedVisibility(
+            visible = searchOpen,
+            enter = fadeIn(animationSpec = spring(stiffness = Spring.StiffnessMedium)),
+            exit = fadeOut(animationSpec = spring(stiffness = Spring.StiffnessMedium))
+        ) {
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null
+                    ) { /* 吞掉空白区点击 */ }
+            ) {
+                SubscriptionSearchBar(
+                    query = query,
+                    onQueryChange = onQueryChange,
+                    autoFocus = true,
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)
+                )
+                if (!searching) {
+                    Text(
+                        "输入关键词，搜索订阅、分类或备注",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = brandSub(),
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 48.dp)
+                    )
+                } else if (filtered.isEmpty()) {
+                    NoResultState(query.trim()) { onQueryChange("") }
+                } else {
+                    Text(
+                        "找到 ${filtered.size} 个订阅",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = brandSub(),
+                        modifier = Modifier.padding(start = 20.dp, top = 12.dp, bottom = 4.dp)
+                    )
+                    LazyColumn(
+                        state = rememberLazyListState(),
+                        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 96.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        items(filtered, key = { it.id }) { sub ->
+                            SubscriptionCard(
+                                sub = sub,
+                                today = today,
+                                query = query,
+                                sharedScope = sharedScope,
+                                visibilityScope = visibilityScope
+                            ) { onOpen(sub.id) }
+                        }
+                    }
                 }
             }
         }
@@ -958,6 +1018,7 @@ private fun subLine(sub: Subscription, today: LocalDate, status: SubStatus): Str
                         )
                     }
                     if (current?.amount == null) append(" · 金额未知")
+                    if (current?.autoRenew == true) append(" · 自动续费")
                 }
             }
 
@@ -965,6 +1026,7 @@ private fun subLine(sub: Subscription, today: LocalDate, status: SubStatus): Str
                 val used = current?.elapsedDays(today) ?: 0
                 append(" · 已使用 $used 天")
                 if (current?.amount == null) append(" · 金额未知")
+                if (current?.autoRenew == true) append(" · 自动续费")
             }
 
             SubStatus.GAP -> {
@@ -1020,8 +1082,8 @@ private data class StatsData(
     val activeCount: Int,
     val permanentCount: Int,
     val monthly: Double,
-    val permanentMonthly: Double,
     val totalSpent: Double,
+    val calendarDays: Int,
     val expiring30: List<Pair<Subscription, Long>>
 )
 
@@ -1041,32 +1103,68 @@ fun StatsScreen(
         val monthly = active.sumOf {
             Calc.currentPeriod(it, today)?.monthlyEquivalent() ?: 0.0
         }
-        val permanentMonthly = permanent.sumOf {
-            (Calc.displayDailyCost(it, today) ?: 0.0) * 30.4375
-        }
         val totalSpent = subs.sumOf { Calc.totalSpent(it) }
         val expiring30 = subs.mapNotNull { sub ->
             val current = Calc.currentPeriod(sub, today) ?: return@mapNotNull null
             val remaining = current.remainingDays(today) ?: return@mapNotNull null
             if (remaining in 0..30) sub to remaining else null
         }.sortedBy { it.second }
+        // 历史日均：总花费 ÷ 全库最早订阅至今的自然天数
+        val firstEver = subs.map { it.sortedPeriods.firstOrNull()?.start }
+            .filterNotNull().minOrNull()
+        val calendarDays = firstEver?.let {
+            java.time.temporal.ChronoUnit.DAYS.between(it, today).toInt() + 1
+        } ?: 0
         StatsData(
             activeCount = active.size,
             permanentCount = permanent.size,
             monthly = monthly,
-            permanentMonthly = permanentMonthly,
             totalSpent = totalSpent,
+            calendarDays = calendarDays,
             expiring30 = expiring30
         )
     }
     val active = stats.activeCount
     val permanent = stats.permanentCount
     val monthly = stats.monthly
-    val permanentMonthly = stats.permanentMonthly
     val totalSpent = stats.totalSpent
     val expiring30 = stats.expiring30
     val buckets = remember(subs, today) { Monthly.spending(subs, today) }
     val topCategories = remember(subs) { Monthly.topCategories(subs) }
+
+    var showPoster by remember { mutableStateOf(false) }
+    if (showPoster) {
+        PosterDialog(subs, today) { showPoster = false }
+    }
+
+    // 分类占比（近 12 个月扣费）
+    val categoryShares = remember(subs, today) {
+        val thisMonth = YearMonth.from(today)
+        val catTotals = subs.flatMap { s ->
+            s.periods.mapNotNull { p ->
+                val amt = p.amount ?: return@mapNotNull null
+                val ym = YearMonth.from(p.start)
+                if (ym >= thisMonth.minusMonths(11) && ym <= thisMonth) s.category to amt else null
+            }
+        }.groupBy({ it.first }, { it.second }).mapValues { it.value.sum() }
+        val total = catTotals.values.sum()
+        catTotals.entries.sortedByDescending { it.value }
+            .map { CategoryShare(it.key, it.value, if (total > 0) (it.value / total).toFloat() else 0f) }
+    }
+    val categoryTotal = categoryShares.sumOf { it.amount }
+
+    // 订阅排行（月折算，年付摊到月后可比）
+    val rankRows = remember(subs, today) {
+        subs.map { SubRankRow(it, it.periods.sumOf { p -> p.monthlyEquivalent() }) }
+            .filter { it.monthly > 0.0 }
+            .sortedByDescending { it.monthly }
+    }
+
+    // 未来 12 个月续费分布（当月起，按周期开始月聚合）
+    val futureBuckets = remember(subs, today) {
+        Monthly.spendingWindow(subs, YearMonth.from(today), 12)
+    }
+    val monthOverMonth = MonthOverMonthChip(buckets.last().total, buckets[buckets.size - 2].total)
 
     LazyColumn(
         state = rememberLazyListState(),
@@ -1080,28 +1178,106 @@ fun StatsScreen(
                 elevation = softCardElevation()
             ) {
                 Column(Modifier.padding(18.dp)) {
-                    SectionHeader(AppGlyph.CHART, "月度支出")
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        SectionHeader(AppGlyph.CHART, "月度支出")
+                        monthOverMonth
+                    }
                     Spacer(Modifier.height(10.dp))
                     MonthlyBarChart(buckets = buckets, topCategories = topCategories)
                 }
             }
         }
-        item(key = "stats-counts") {
+        item(key = "stats-donut") {
+            Card(
+                shape = CardShape,
+                colors = softCardColors(),
+                elevation = softCardElevation()
+            ) {
+                Column(Modifier.padding(18.dp)) {
+                    SectionHeader(AppGlyph.CHART, "分类占比 · 近 12 个月")
+                    Spacer(Modifier.height(14.dp))
+                    CategoryDonutChart(categoryShares, categoryTotal)
+                }
+            }
+        }
+        if (rankRows.isNotEmpty()) {
+            item(key = "stats-rank") {
+                Card(
+                    shape = CardShape,
+                    colors = softCardColors(),
+                    elevation = softCardElevation()
+                ) {
+                    Column(Modifier.padding(18.dp)) {
+                        SectionHeader(AppGlyph.CHART, "订阅排行 · 月折算")
+                        Spacer(Modifier.height(14.dp))
+                        SubscriptionRankList(rankRows)
+                    }
+                }
+            }
+        }
+        item(key = "stats-numbers-1") {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 StatCard("生效中", "$active 个", Modifier.weight(1f))
                 StatCard("永久", "$permanent 个", Modifier.weight(1f))
             }
         }
-        item(key = "stats-monthly") {
+        item(key = "stats-numbers-2") {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 MoneyStatCard("折算月支出", monthly, Modifier.weight(1f))
                 MoneyStatCard("折算年支出", monthly * 12, Modifier.weight(1f))
             }
         }
-        item(key = "stats-total") {
+        item(key = "stats-numbers-3") {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                MoneyStatCard("历史总花费", totalSpent, Modifier.weight(1f))
-                MoneyStatCard("永久摊销/月", permanentMonthly, Modifier.weight(1f))
+                StatCard(
+                    "历史总花费",
+                    fmtMoney(totalSpent),
+                    Modifier.weight(1f)
+                )
+                StatCard(
+                    "历史日均",
+                    if (stats.calendarDays > 0 && totalSpent > 0) {
+                        fmtDaily(totalSpent / stats.calendarDays)
+                    } else {
+                        "—"
+                    },
+                    Modifier.weight(1f)
+                )
+            }
+        }
+        item(key = "stats-future") {
+            Card(
+                shape = CardShape,
+                colors = softCardColors(),
+                elevation = softCardElevation()
+            ) {
+                Column(Modifier.padding(18.dp)) {
+                    SectionHeader(AppGlyph.CALENDAR, "未来 12 个月续费分布")
+                    Spacer(Modifier.height(14.dp))
+                    FutureBarChart(futureBuckets)
+                }
+            }
+        }
+        item(key = "poster") {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+                    .clip(CardShape)
+                    .background(Brand.dockDark)
+                    .clickable { showPoster = true },
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    "生成订阅海报",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
             }
         }
         item(key = "stats-expiring-title") {

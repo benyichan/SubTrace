@@ -35,6 +35,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -796,6 +797,21 @@ private fun PeriodCard(
                 if (period.isTrial) {
                     Spacer(Modifier.width(8.dp))
                     TrialChip()
+                }
+                if (period.autoRenew) {
+                    Spacer(Modifier.width(8.dp))
+                    Surface(
+                        color = Brand.accentSoft,
+                        shape = RoundedCornerShape(50)
+                    ) {
+                        Text(
+                            "自动续费",
+                            color = Brand.accent,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
                 }
                 if (isCurrent) {
                     Spacer(Modifier.width(8.dp))

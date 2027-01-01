@@ -133,7 +133,9 @@ fun PeriodFields(
     note: String,
     onNoteChange: (String) -> Unit,
     isTrial: Boolean,
-    onIsTrialChange: (Boolean) -> Unit
+    onIsTrialChange: (Boolean) -> Unit,
+    autoRenew: Boolean,
+    onAutoRenewChange: (Boolean) -> Unit
 ) {
     Text("周期类型", style = MaterialTheme.typography.labelLarge)
     Spacer(Modifier.height(8.dp))
@@ -173,13 +175,25 @@ fun PeriodFields(
             onClick = { onIsTrialChange(!isTrial) },
             label = { Text("试用周期") }
         )
-        Spacer(Modifier.width(10.dp))
-        Text(
-            "到期前按 3/1/0 天密集提醒",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+        Spacer(Modifier.width(8.dp))
+        FilterChip(
+            selected = autoRenew,
+            onClick = { onAutoRenewChange(!autoRenew) },
+            label = { Text("已开启自动续费") }
         )
     }
+    Text(
+        if (isTrial) {
+            "试用到期前按 3/1/0 天密集提醒"
+        } else if (autoRenew) {
+            "到期前 1 天会提醒你续费或取消自动续费"
+        } else {
+            "按设置的提前天数与到期当天提醒"
+        },
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 6.dp)
+    )
     if (type == PeriodType.CUSTOM) {
         Spacer(Modifier.height(12.dp))
         OutlinedTextField(
@@ -253,6 +267,7 @@ fun EditSubscriptionContent(
     var pCustomDays by remember { mutableStateOf("30") }
     var pNote by remember { mutableStateOf("") }
     var pTrial by remember { mutableStateOf(false) }
+    var pAutoRenew by remember { mutableStateOf(false) }
 
     // 自动匹配：真实 App 图标优先，其次品牌图形
     val autoKey = remember(name, iconManual) {
@@ -400,7 +415,8 @@ fun EditSubscriptionContent(
                 start = pStart, onStartChange = { pStart = it },
                 customDaysText = pCustomDays, onCustomDaysChange = { pCustomDays = it },
                 note = pNote, onNoteChange = { pNote = it },
-                isTrial = pTrial, onIsTrialChange = { pTrial = it }
+                isTrial = pTrial, onIsTrialChange = { pTrial = it },
+                autoRenew = pAutoRenew, onAutoRenewChange = { pAutoRenew = it }
             )
         }
 
@@ -420,7 +436,8 @@ fun EditSubscriptionContent(
                                 pCustomDays.toIntOrNull() ?: 30
                             } else null,
                             note = pNote.trim(),
-                            isTrial = pTrial
+                            isTrial = pTrial,
+                            autoRenew = pAutoRenew
                         )
                     )
                 } else {
@@ -491,6 +508,7 @@ fun PeriodFormContent(
     }
     var note by remember { mutableStateOf(existingPeriod?.note ?: "") }
     var trial by remember { mutableStateOf(existingPeriod?.isTrial ?: false) }
+    var autoRenew by remember { mutableStateOf(existingPeriod?.autoRenew ?: false) }
 
     Column(
         Modifier
@@ -513,7 +531,8 @@ fun PeriodFormContent(
             start = start, onStartChange = { start = it },
             customDaysText = customDays, onCustomDaysChange = { customDays = it },
             note = note, onNoteChange = { note = it },
-            isTrial = trial, onIsTrialChange = { trial = it }
+            isTrial = trial, onIsTrialChange = { trial = it },
+            autoRenew = autoRenew, onAutoRenewChange = { autoRenew = it }
         )
         Spacer(Modifier.height(24.dp))
         Button(
@@ -528,7 +547,8 @@ fun PeriodFormContent(
                             customDays.toIntOrNull() ?: 30
                         } else null,
                         note = note.trim(),
-                        isTrial = trial
+                        isTrial = trial,
+                        autoRenew = autoRenew
                     )
                 )
             },

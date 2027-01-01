@@ -64,4 +64,33 @@ object CalendarData {
                 }
             )
         )
+
+    /** 某月「扣费日 → 当日开始周期数」（周期开始日 = 扣费日）。 */
+    fun startsInMonth(subs: List<Subscription>, month: YearMonth): Map<LocalDate, Int> {
+        val first = month.atDay(1)
+        val last = month.atEndOfMonth()
+        val result = mutableMapOf<LocalDate, Int>()
+        for (sub in subs) {
+            for (p in sub.periods) {
+                if (!p.start.isBefore(first) && !p.start.isAfter(last)) {
+                    result[p.start] = (result[p.start] ?: 0) + 1
+                }
+            }
+        }
+        return result
+    }
+
+    /** 某日仍然有效的订阅（当前周期覆盖该日，每订阅一条）。 */
+    fun activeOn(subs: List<Subscription>, date: LocalDate): List<Entry> =
+        subs.mapNotNull { sub ->
+            sub.periods.lastOrNull { it.covers(date) }?.let { Entry(sub, it) }
+        }
+
+    /** 全局下一个到期项：从今天起未来最近的一次到期；没有固定周期到期返回 null。 */
+    fun nextExpiry(subs: List<Subscription>, today: LocalDate): Entry? =
+        subs.flatMap { sub ->
+            sub.periods.mapNotNull { p ->
+                p.expiry?.takeIf { !it.isBefore(today) }?.let { Entry(sub, p) }
+            }
+        }.minByOrNull { it.period.expiry!! }
 }

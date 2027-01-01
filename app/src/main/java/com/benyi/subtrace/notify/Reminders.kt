@@ -73,7 +73,9 @@ object Reminders {
         } else {
             listOf(remindDaysBefore, 0)
         }
-        return base.distinct().sorted()
+        // 自动续费：保证到期前 1 天有一条「续费或取消自动续费」提醒
+        val withAutoRenew = if (period.autoRenew) base + 1 else base
+        return withAutoRenew.distinct().sorted()
     }
 
     /**
@@ -154,7 +156,12 @@ object Reminders {
         }
         val text = "到期日 $dateText，续订 " +
             (period.amount?.let { trimAmount(it) } ?: "金额未知，可补录") +
-            (period.dailyCost?.let { "，约 ${trimAmount(it)}/天" } ?: "")
+            (period.dailyCost?.let { "，约 ${trimAmount(it)}/天" } ?: "") +
+            if (period.autoRenew && remaining > 0) {
+                "\n已开启自动续费，记得续费或取消自动续费"
+            } else {
+                ""
+            }
 
         val openIntent = PendingIntent.getActivity(
             context,

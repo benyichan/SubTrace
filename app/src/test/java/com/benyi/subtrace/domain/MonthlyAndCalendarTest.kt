@@ -236,6 +236,134 @@ class UnknownAmountTest {
     }
 }
 
+class AutoRenewAndV25Test {
+
+    private val today: LocalDate = LocalDate.of(2026, 12, 25)
+
+    @Test
+    fun autoRenewAddsDayBeforeReminder() {
+        val p = SubPeriod(
+            type = PeriodType.MONTHLY, amount = 68.0,
+            start = LocalDate.now(), autoRenew = true
+        )
+        // 普通档位 [0, 3]；autoRenew 并集加 1 → [0, 1, 3]
+        assertEquals(listOf(0, 1, 3), com.benyi.subtrace.notify.Reminders.triggerDaysBefore(p, 3))
+    }
+
+    @Test
+    fun autoRenewNoDuplicateWhenAlreadyIncludesOne() {
+        val p = SubPeriod(
+            type = PeriodType.MONTHLY, amount = 68.0,
+            start = LocalDate.now(), autoRenew = true
+        )
+        // remindDaysBefore=1 时 1 已存在，去重不重复
+        assertEquals(listOf(0, 1), com.benyi.subtrace.notify.Reminders.triggerDaysBefore(p, 1))
+    }
+
+    @Test
+    fun activeOnReturnsCurrentPeriodsOnly() {
+        val past = SubPeriod(type = PeriodType.CUSTOM, amount = 1.0, start = today.minusDays(30), customDays = 10)
+        val current = SubPeriod(type = PeriodType.CUSTOM, amount = 2.0, start = today.minusDays(5), customDays = 30)
+        val s = Subscription(name = "A", category = "娱乐", periods = listOf(past, current))
+        val actives = CalendarData.activeOn(listOf(s), today)
+        assertEquals(1, actives.size)
+        assertEquals(2.0, actives[0].period.amount!!, 1e-9)
+        // 过去的某一天：past 覆盖（expiry 排他，today-25 在 [today-30, today-20) 内）
+        val pastDay = today.minusDays(25)
+        assertEquals(1.0, CalendarData.activeOn(listOf(s), pastDay)[0].period.amount!!, 1e-9)
+    }
+
+    @Test
+    fun nextExpiryPicksEarliestFuture() {
+        val s1 = Subscription(
+            name = "A", category = "娱乐",
+            periods = listOf(SubPeriod(type = PeriodType.CUSTOM, amount = 1.0, start = today, customDays = 10))
+        )
+        val s2 = Subscription(
+            name = "B", category = "工具",
+            periods = listOf(SubPeriod(type = PeriodType.CUSTOM, amount = 2.0, start = today.plusDays(2), customDays = 10))
+        )
+        val next = CalendarData.nextExpiry(listOf(s1, s2), today)
+        // s1 expiry = today+10，s2 = today+12 → 取 s1
+        assertEquals("A", next?.sub?.name)
+        // 已过期的不算
+        val expired = SubPeriod(type = PeriodType.CUSTOM, amount = 1.0, start = today.minusDays(20), customDays = 10)
+        val s3 = Subscription(name = "C", category = "娱乐", periods = listOf(expired))
+        assertNull(CalendarData.nextExpiry(listOf(s3), today))
+    }
+
+    @Test
+    fun startsInMonthCountsChargeDays() {
+        val s = Subscription(
+            name = "A", category = "娱乐",
+            periods = listOf(
+                SubPeriod(type = PeriodType.MONTHLY, amount = 10.0, start = LocalDate.of(2026, 12, 5)),
+                SubPeriod(type = PeriodType.MONTHLY, amount = 20.0, start = LocalDate.of(2026, 12, 20))
+            )
+        )
+        val map = CalendarData.startsInMonth(listOf(s), YearMonth.of(2026, 12))
+        assertEquals(2, map.size)
+        assertEquals(1, map[LocalDate.of(2026, 12, 5)])
+    }
+}
+
+class PosterDataTest {
+
+    private val today: LocalDate = LocalDate.of(2026, 12, 25)
+    private val from: LocalDate = LocalDate.of(2026, 1, 1)
+    private val to: LocalDate = LocalDate.of(2026, 12, 31)
+
+    @Test
+    fun rangeRowsOnlyIncludesChargeInRange() {
+        val inRange = Subscription(
+            name = "A", category = "娱乐",
+            periods = listOf(SubPeriod(type = PeriodType.MONTHLY, amount = 68.0, start = LocalDate.of(2026, 6, 1)))
+        )
+        val outOfRange = Subscription(
+            name = "B", category = "工具",
+            periods = listOf(SubPeriod(type = PeriodType.MONTHLY, amount = 50.0, start = LocalDate.of(2027, 2, 1)))
+        )
+        val rows = PosterData.rangeRows(listOf(inRange, outOfRange), from, to, today)
+        assertEquals(1, rows.size)
+        assertEquals("A", rows[0].sub.name)
+        assertEquals(68.0, rows[0].spent, 1e-9)
+    }
+
+    @Test
+    fun unknownAmountExcludedFromSpentButRowRemains() {
+        val s = Subscription(
+            name = "A", category = "娱乐",
+            periods = listOf(
+                SubPeriod(type = PeriodType.YEARLY, amount = null, start = LocalDate.of(2026, 3, 1))
+            )
+        )
+        val rows = PosterData.rangeRows(listOf(s), from, to, today)
+        assertEquals(1, rows.size)
+        assertEquals(0.0, rows[0].spent, 1e-9)
+        assertEquals(1, PosterData.totals(rows, from, to).unknownAmountPeriods)
+        assertNull(PosterData.totals(rows, from, to).daily)
+    }
+
+    @Test
+    fun rowsSortedBySpentDescAndTotals() {
+        val a = Subscription(
+            name = "A", category = "娱乐",
+            periods = listOf(SubPeriod(type = PeriodType.MONTHLY, amount = 30.0, start = from))
+        )
+        val b = Subscription(
+            name = "B", category = "工具",
+            periods = listOf(SubPeriod(type = PeriodType.YEARLY, amount = 252.0, start = from.plusDays(10)))
+        )
+        val rows = PosterData.rangeRows(listOf(a, b), from, to, today)
+        assertEquals(listOf("B", "A"), rows.map { it.sub.name })
+        val totals = PosterData.totals(rows, from, to)
+        assertEquals(2, totals.count)
+        assertEquals(282.0, totals.total, 1e-9)
+        // 365 天：282/365 ≈ 0.77
+        assertEquals(282.0 / 365, totals.daily!!, 1e-9)
+    }
+}
+
 class ExportTest {
 
     private val today: LocalDate = LocalDate.of(2026, 12, 25)

@@ -23,18 +23,34 @@ object Monthly {
      */
     fun spending(subs: List<Subscription>, today: LocalDate, months: Int = 12): List<MonthBucket> {
         val thisMonth = YearMonth.from(today)
-        val months_ = (months - 1 downTo 0).map { back -> thisMonth.minusMonths(back.toLong()) }
-        val byMonth = mutableMapOf<YearMonth, MutableMap<String, Double>>()
+        return spendingWindow(
+            subs,
+            thisMonth.minusMonths((months - 1).toLong()),
+            months
+        )
+    }
+
+    /**
+     * 从 [fromMonth] 起连续 [months] 个自然月（旧→新）的支出桶。
+     * 统一口径：每笔周期的金额计入其「开始日所在月」；金额未知不计入。
+     */
+    fun spendingWindow(
+        subs: List<Subscription>,
+        fromMonth: YearMonth,
+        months: Int
+    ): List<MonthBucket> {
+        val months_ = (0 until months).map { fromMonth.plusMonths(it.toLong()) }
+        val byMonthAmount = mutableMapOf<YearMonth, MutableMap<String, Double>>()
         for (sub in subs) {
             for (p in sub.periods) {
                 val amt = p.amount ?: continue // 金额未知不计入
                 val ym = YearMonth.from(p.start)
-                val map = byMonth.getOrPut(ym) { mutableMapOf() }
+                val map = byMonthAmount.getOrPut(ym) { mutableMapOf() }
                 map[sub.category] = (map[sub.category] ?: 0.0) + amt
             }
         }
         return months_.map { ym ->
-            val cats = byMonth[ym].orEmpty()
+            val cats = byMonthAmount[ym].orEmpty()
             MonthBucket(
                 year = ym.year,
                 month = ym.monthValue,
