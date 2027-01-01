@@ -354,7 +354,10 @@ fun FutureBarChart(
     buckets: List<MonthBucket>,
     modifier: Modifier = Modifier
 ) {
-    var selected by remember { mutableStateOf(buckets.indexOfFirst { it.total > 0.0 }) }
+    // 防御：未来没有任何登记续费时 indexOfFirst 返回 -1 会越界，回退到最后一根
+    var selected by remember {
+        mutableStateOf(buckets.indexOfFirst { it.total > 0.0 }.takeIf { it >= 0 } ?: buckets.lastIndex.coerceAtLeast(0))
+    }
     val maxTotal = (buckets.maxOf { it.total }).takeIf { it > 0.0 } ?: 1.0
     val onSurfaceVariant = brandSub()
     val primary = Brand.accent

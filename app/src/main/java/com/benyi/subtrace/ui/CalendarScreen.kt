@@ -251,10 +251,15 @@ fun CalendarScreen(
                 }
             }
         }
-        // 下一期到期卡：跨月也有看点
+        // 下一期到期卡：跨月也有看点；选中日列表已展示同一订阅时不重复显示
         if (next != null) {
-            item(key = "cal-next") {
-                NextExpiryCard(entry = next, today = today) { onOpen(next.sub.id) }
+            val alreadyInList = dayEntries.any {
+                it.sub.id == next.sub.id && it.period.id == next.period.id
+            }
+            if (!alreadyInList) {
+                item(key = "cal-next") {
+                    NextExpiryCard(entry = next, today = today) { onOpen(next.sub.id) }
+                }
             }
         }
     }
